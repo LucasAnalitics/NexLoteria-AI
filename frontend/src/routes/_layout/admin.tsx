@@ -106,6 +106,43 @@ function HistoryImport() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState("")
 
+  async function audit() {
+    setBusy(true)
+    setValidated(false)
+    setMessage("")
+    let matched = 0
+    let total = 0
+    let missing: { modality: string; contest: number }[] = []
+    let divergent: { modality: string; contest: number; fields: string[] }[] = []
+    try {
+      const batches = historyBatches(csv)
+      const token = localStorage.getItem("access_token")
+      for (const batch of batches) {
+        const response = await fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/history/audit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token ?? ""}` },
+          body: JSON.stringify({ csv: batch, source_url: source }),
+        })
+        const result = await response.json()
+        if (!response.ok) throw new Error("Conferência recusada")
+        matched += result.matched
+        total += result.reference_count
+        missing = missing.concat(result.missing)
+        divergent = divergent.concat(result.divergent)
+        setMessage(`Conferidos ${total} registros...`)
+      }
+      const details = [
+        ...missing.map(r => `${r.modality}/${r.contest}: ausente`),
+        ...divergent.map(r => `${r.modality}/${r.contest}: ${r.fields.join(", ")} divergente`),
+      ]
+      setMessage(`${total} referências conferidas; ${matched} coincidentes, ${missing.length} ausentes, ${divergent.length} divergentes. Nenhuma gravação. A origem oficial não foi autenticada.\n${details.join("\n")}`)
+    } catch (error) {
+      setMessage(`Conferência incompleta: ${total} registros processados. Nenhuma gravação. ${error instanceof Error ? error.message : "Falha"}`)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function run(apply: boolean) {
     setBusy(true)
     setMessage("")
@@ -179,9 +216,10 @@ function HistoryImport() {
       </label>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="rounded border px-4 py-2 disabled:opacity-50" disabled={busy || !csv || !source} onClick={() => void run(false)}>Validar CSV</button>
+        <button type="button" className="rounded border px-4 py-2 disabled:opacity-50" disabled={busy || !csv || !source} onClick={() => void audit()}>Conferir com banco</button>
         <button type="button" className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50" disabled={busy || !validated} onClick={() => void run(true)}>Gravar histórico</button>
       </div>
-      <p role="status" className="text-sm">{message || (busy ? "Processando..." : "")}</p>
+      <p role="status" className="text-sm whitespace-pre-wrap break-words">{message || (busy ? "Processando..." : "")}</p>
     </section>
   )
 }
