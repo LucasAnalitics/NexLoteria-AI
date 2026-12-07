@@ -5,7 +5,7 @@ from math import comb, sqrt
 from app.analytics.probability import MODALITIES
 
 
-def historical_summary(modality, draws):
+def historical_summary(modality, draws, contests=None):
     """Descriptive statistics over ordered, stored draws; no prediction."""
     rules = MODALITIES[modality]
     counts = Counter()
@@ -19,7 +19,7 @@ def historical_summary(modality, draws):
     size = len(draws)
     return {
         "sample_count": size,
-        "retrospective": overlap_audit(rules, draws),
+        "retrospective": overlap_audit(rules, draws, contests),
         "expected_frequency": rules.draw / rules.population,
         "numbers": [
             {"number": n, "count": counts[n], "frequency": counts[n] / size if size else None,
@@ -31,7 +31,7 @@ def historical_summary(modality, draws):
     }
 
 
-def overlap_audit(rules, draws):
+def overlap_audit(rules, draws, contests=None):
     """Compare overlap of successive stored draws against the uniform null.
 
     Missing contests mean successive records need not be adjacent contests.
@@ -42,7 +42,14 @@ def overlap_audit(rules, draws):
     variance = rules.draw * p * (1 - p) * (
         (rules.population - rules.draw) / (rules.population - 1)
     )
-    overlaps = [len(set(a).intersection(b)) for a, b in zip(draws, draws[1:])]
+    if contests is not None and len(contests) != len(draws):
+        raise ValueError("Contest and draw counts differ")
+    overlaps = [
+        len(set(a).intersection(b))
+        for i, (a, b) in enumerate(zip(draws, draws[1:]))
+        if contests is None or contests[i + 1] == contests[i] + 1
+    ]
+    excluded = max(0, len(draws) - 1) - len(overlaps)
     total = len(overlaps)
     lower = max(0, 2 * rules.draw - rules.population)
     distribution = [
@@ -56,6 +63,7 @@ def overlap_audit(rules, draws):
         return {"count": n, "mean": sum(values) / n if n else None,
                 "null_margin_95": 1.96 * sqrt(variance / n) if n >= 30 else None}
     split = total // 2
-    return {"expected_mean": expected, "overall": summarize(overlaps),
+    return {"expected_mean": expected, "excluded_nonadjacent": excluded,
+            "adjacency_verified": contests is not None, "overall": summarize(overlaps),
             "early": summarize(overlaps[:split]), "late": summarize(overlaps[split:]),
             "distribution": distribution}
