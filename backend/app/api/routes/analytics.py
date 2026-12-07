@@ -126,12 +126,12 @@ class HistoryImportPayload(BaseModel):
 def import_history_endpoint(
     payload: HistoryImportPayload,
 ) -> dict:
-    """Validate a reviewed canonical CSV and optionally persist it atomically."""
+    """Validate a CSV against stored draws and optionally persist it atomically."""
     try:
         records = parse_history(payload.csv.encode("utf-8"), payload.source_url)
         if len(records) > 500:
             raise ValueError("Limite de 500 concursos por lote")
-        inserted = persist_records(records) if payload.apply else 0
+        inserted = persist_records(records, dry_run=not payload.apply)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"validated": len(records), "inserted": inserted, "dry_run": not payload.apply}

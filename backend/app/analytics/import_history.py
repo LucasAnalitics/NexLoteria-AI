@@ -18,8 +18,8 @@ def main() -> None:
     print(f"Importação concluída: {persist_records(records)} novos concursos")
 
 
-def persist_records(records: list[DrawRecord]) -> int:
-    """Persist a validated batch atomically without overwriting prior draws."""
+def persist_records(records: list[DrawRecord], *, dry_run: bool = False) -> int:
+    """Check conflicts; optionally insert atomically without overwriting prior draws."""
     from sqlmodel import Session
 
     from app.core.db import engine
@@ -33,11 +33,14 @@ def persist_records(records: list[DrawRecord]) -> int:
                 if existing.drawn_on != record.drawn_on or existing.numbers != list(record.numbers):
                     raise ValueError(f"Conflito no concurso {record.modality}/{record.contest}; nenhuma alteração confirmada")
                 continue
+            if dry_run:
+                continue
             session.add(LotteryDraw(modality=record.modality, contest=record.contest,
                                    drawn_on=record.drawn_on, numbers=list(record.numbers),
                                    source_url=record.source_url, source_sha256=record.source_sha256))
             inserted += 1
-        session.commit()
+        if not dry_run:
+            session.commit()
     return inserted
 
 
