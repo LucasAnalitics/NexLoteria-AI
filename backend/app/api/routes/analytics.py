@@ -10,7 +10,7 @@ from app.analytics.probability import describe
 from app.analytics.catalog import catalog
 from app.api.deps import CurrentUser, SessionDep, get_current_active_superuser
 from app.analytics.history import DrawRecord, parse_history
-from app.analytics.import_history import persist_records
+from app.analytics.import_history import review_records
 from app.analytics.lab import MAX_RECORDS, lab_report
 from app.models import LotteryDraw, LotterySyncStatus
 from app.core.config import settings
@@ -131,10 +131,10 @@ def import_history_endpoint(
         records = parse_history(payload.csv.encode("utf-8"), payload.source_url)
         if len(records) > 500:
             raise ValueError("Limite de 500 concursos por lote")
-        inserted = persist_records(records, dry_run=not payload.apply)
+        report = review_records(records, dry_run=not payload.apply)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return {"validated": len(records), "inserted": inserted, "dry_run": not payload.apply}
+    return {"validated": len(records), **report, "dry_run": not payload.apply}
 
 @router.get("/descriptive/{modality}")
 def descriptive(
