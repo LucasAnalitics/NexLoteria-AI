@@ -2,7 +2,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy import func
 from sqlmodel import col, select
 
@@ -114,6 +115,35 @@ def data_status(
         "latest_remote_observed": observation.latest_remote if observation else None,
         "freshness_guaranteed": False,
     }
+
+
+@router.post("/history/convert-xlsx", dependencies=[Depends(get_current_active_superuser)])
+async def convert_history_xlsx(
+    request: Request,
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    source_url: Annotated[str, Query(max_length=2048)],
+) -> dict:
+    """Convert uploaded XLSX to canonical CSV without accessing the database."""
+    from app.analytics.xlsx_history import MAX_UPLOAD_BYTES, convert_caixa
+
+    if request.headers.get("content-type") not in (
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/octet-stream",
+    ):
+        raise HTTPException(status_code=415, detail="Envie um arquivo XLSX")
+    raw = bytearray()
+    async for chunk in request.stream():
+        if len(raw) + len(chunk) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail="Planilha excede 5 MB")
+        raw.extend(chunk)
+    try:
+        csv = await run_in_threadpool(convert_caixa, bytes(raw), modality, source_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Planilha recusada: confira formato, cabeçalhos e concursos. Nenhuma gravação.") from exc
+    except Exception as exc:
+        # Malformed ZIP/XML/workbook metadata can raise several parser-specific errors.
+        raise HTTPException(status_code=422, detail="Não foi possível ler a planilha XLSX. Nenhuma gravação.") from exc
+    return {"csv": csv.decode("utf-8"), "dry_run": True}
 
 
 class HistoryImportPayload(BaseModel):
