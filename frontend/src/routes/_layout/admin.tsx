@@ -282,14 +282,16 @@ function HistoryImport() {
 
 function OfficialCheck() {
   const [contest, setContest] = useState("3840")
+  const [provider, setProvider] = useState("caixa")
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState("")
   async function check() {
     setBusy(true)
-    setMessage("Consultando a fonte Caixa...")
+    const source = provider === "caixa" ? "Caixa" : "API de terceiros"
+    setMessage(`Consultando ${source}...`)
     try {
       const token = localStorage.getItem("access_token")
-      const query = contest ? "?contest=" + encodeURIComponent(contest) : ""
+      const query = "?provider=" + encodeURIComponent(provider) + (contest ? "&contest=" + encodeURIComponent(contest) : "")
       const response = await fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/history/official-check/lotofacil${query}`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token ?? ""}` },
@@ -297,20 +299,26 @@ function OfficialCheck() {
       })
       const report = await response.json()
       if (!response.ok) throw new Error(typeof report.detail === "string" ? report.detail : "Consulta recusada")
-      setMessage(`Concurso ${report.contest}: ${report.matched ? "coincide com a fonte Caixa" : report.missing.length ? "ausente no banco" : "divergente da fonte Caixa"}. Nenhum registro alterado. Esta conferência cobre somente este concurso.`)
+      setMessage(`Concurso ${report.contest} (${report.drawn_on}): ${report.matched ? "coincide com o banco" : report.missing.length ? "ausente no banco" : "divergente do banco"}. Fonte: ${source}. ${report.behind_local ? "Fonte atrasada em relação ao banco. " : ""}${provider === "third_party" ? "Não é confirmação oficial; atualidade global não confirmada. " : ""}Nenhum registro alterado.`)
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Consulta indisponível")
     } finally { setBusy(false) }
   }
   return <section className="flex flex-col gap-3 rounded-lg border p-4">
-    <h2 className="text-xl font-semibold">Conferência direta · Lotofácil</h2>
-    <p className="text-sm text-muted-foreground">Consulta individual ao portal Caixa, sem gravação. Deixe o campo vazio para consultar o último resultado disponível na fonte.</p>
+    <h2 className="text-xl font-semibold">Conferência de resultados · Lotofácil</h2>
+    <p className="text-sm text-muted-foreground">Consulta individual, sem gravação. A fonte alternativa pode estar atrasada e não certifica resultados oficiais. Deixe o campo vazio para consultar o último resultado disponível na fonte selecionada.</p>
+    <label className="flex flex-col gap-1 text-sm">Fonte
+      <select value={provider} disabled={busy} onChange={e => { setProvider(e.target.value); setMessage("") }} className="rounded border bg-background p-2">
+        <option value="caixa">Portal Caixa</option>
+        <option value="third_party">API de terceiros (Guto Alves)</option>
+      </select>
+    </label>
     <label className="flex flex-col gap-1 text-sm">Número do concurso
       <input type="number" min={1} max={2147483647} step={1} value={contest} disabled={busy}
         onChange={e => { setContest(e.target.value); setMessage("") }} className="rounded border bg-background p-2" />
     </label>
     <button type="button" disabled={busy || (contest !== "" && (!/^\d+$/.test(contest) || Number(contest) < 1 || Number(contest) > 2147483647))}
-      onClick={() => void check()} className="rounded border px-4 py-2 disabled:opacity-50">Consultar Caixa</button>
+      onClick={() => void check()} className="rounded border px-4 py-2 disabled:opacity-50">Consultar fonte</button>
     <p role="status" className="text-sm">{message}</p>
   </section>
 }
