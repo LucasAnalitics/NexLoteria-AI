@@ -1,5 +1,6 @@
 from collections import Counter
 from itertools import combinations
+from math import comb, sqrt
 
 from app.analytics.probability import MODALITIES
 
@@ -18,6 +19,7 @@ def historical_summary(modality, draws):
     size = len(draws)
     return {
         "sample_count": size,
+        "retrospective": overlap_audit(rules, draws),
         "expected_frequency": rules.draw / rules.population,
         "numbers": [
             {"number": n, "count": counts[n], "frequency": counts[n] / size if size else None,
@@ -27,3 +29,33 @@ def historical_summary(modality, draws):
         "pairs": [{"numbers": list(pair), "count": count}
                   for pair, count in sorted(pairs.items(), key=lambda item: (-item[1], item[0]))[:10]],
     }
+
+
+def overlap_audit(rules, draws):
+    """Compare overlap of successive stored draws against the uniform null.
+
+    Missing contests mean successive records need not be adjacent contests.
+    No number selection or forecast is performed.
+    """
+    expected = rules.draw ** 2 / rules.population
+    p = rules.draw / rules.population
+    variance = rules.draw * p * (1 - p) * (
+        (rules.population - rules.draw) / (rules.population - 1)
+    )
+    overlaps = [len(set(a).intersection(b)) for a, b in zip(draws, draws[1:])]
+    total = len(overlaps)
+    lower = max(0, 2 * rules.draw - rules.population)
+    distribution = [
+        {"matches": k, "observed": overlaps.count(k),
+         "expected": total * comb(rules.draw, k) * comb(rules.population - rules.draw, rules.draw - k)
+         / comb(rules.population, rules.draw)}
+        for k in range(lower, rules.draw + 1)
+    ]
+    def summarize(values):
+        n = len(values)
+        return {"count": n, "mean": sum(values) / n if n else None,
+                "null_margin_95": 1.96 * sqrt(variance / n) if n >= 30 else None}
+    split = total // 2
+    return {"expected_mean": expected, "overall": summarize(overlaps),
+            "early": summarize(overlaps[:split]), "late": summarize(overlaps[split:]),
+            "distribution": distribution}
