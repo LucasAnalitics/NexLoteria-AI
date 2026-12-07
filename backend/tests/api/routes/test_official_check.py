@@ -31,3 +31,18 @@ def test_source_unavailable(client, superuser_token_headers, monkeypatch):
         raise URLError("offline")
     monkeypatch.setattr(caixa, "fetch", unavailable)
     assert client.post(URL, headers=superuser_token_headers).status_code == 503
+
+
+def test_third_party_is_never_official(client, superuser_token_headers, db, monkeypatch):
+    from app.analytics import third_party
+    from app.models import LotteryDraw
+    contest = 2147483646
+    record = DrawRecord("lotofacil", contest, date(2026, 1, 1), tuple(range(1, 16)),
+                        third_party.endpoint("lotofacil", contest), "b" * 64)
+    monkeypatch.setattr(third_party, "fetch", lambda modality, number: record)
+    response = client.post(URL, headers=superuser_token_headers,
+                           params={"contest": contest, "provider": "third_party"})
+    assert response.status_code == 200
+    assert response.json()["provider"] == "third_party"
+    assert not response.json()["officially_verified"]
+    assert db.get(LotteryDraw, ("lotofacil", contest)) is None

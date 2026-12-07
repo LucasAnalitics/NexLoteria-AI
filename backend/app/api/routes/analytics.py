@@ -215,28 +215,37 @@ def official_check(
     modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
     session: SessionDep,
     contest: Annotated[int | None, Query(ge=1, le=2147483647)] = None,
+    provider: Literal["caixa", "third_party"] = "caixa",
 ) -> dict:
-    """Fetch one contest from the fixed official host and compare, without writes."""
-    from app.analytics.caixa import fetch
+    """Compare one result from a fixed source, without writes or automatic failover."""
+    from app.analytics import caixa, third_party
     from app.analytics.integrity import compare_reference
     from urllib.error import HTTPError, URLError
 
+    source = "Caixa" if provider == "caixa" else "API de terceiros"
+    getter = caixa.fetch if provider == "caixa" else third_party.fetch
     try:
-        reference = fetch(modality, contest)
+        reference = getter(modality, contest)
     except HTTPError as exc:
         raise HTTPException(
-            status_code=503, detail=f"Fonte Caixa retornou HTTP {exc.code}; nenhuma gravação."
+            status_code=503, detail=f"Fonte {source} retornou HTTP {exc.code}; nenhuma gravação."
         ) from exc
     except TimeoutError as exc:
-        raise HTTPException(status_code=503, detail="Tempo limite da consulta Caixa; nenhuma gravação.") from exc
+        raise HTTPException(status_code=503, detail=f"Tempo limite da consulta {source}; nenhuma gravação.") from exc
     except URLError as exc:
         reason = type(exc.reason).__name__
         # Do not expose arbitrary upstream messages, URLs or proxy configuration.
         category = reason if reason in {"TimeoutError", "SSLCertVerificationError", "gaierror", "ConnectionRefusedError", "ConnectionResetError"} else "erro de rede"
-        raise HTTPException(status_code=503, detail=f"Falha de conexão com Caixa ({category}); nenhuma gravação.") from exc
+        raise HTTPException(status_code=503, detail=f"Falha de conexão com {source} ({category}); nenhuma gravação.") from exc
     except ValueError as exc:
-        raise HTTPException(status_code=503, detail="Resposta Caixa inválida: JSON, formato ou identidade do concurso; nenhuma gravação.") from exc
+        raise HTTPException(status_code=503, detail=f"Resposta {source} inválida: JSON, formato ou identidade do concurso; nenhuma gravação.") from exc
     existing = session.get(LotteryDraw, (modality, reference.contest))
     report = compare_reference([reference], {(modality, reference.contest): existing} if existing else {})
+    latest_local = session.exec(select(func.max(LotteryDraw.contest)).where(
+        LotteryDraw.modality == modality)).one()
     return {**report, "contest": reference.contest, "source_url": reference.source_url,
-            "source_sha256": reference.source_sha256, "officially_verified": report["matched"] == 1}
+            "source_sha256": reference.source_sha256, "provider": provider,
+            "drawn_on": reference.drawn_on.isoformat(),
+            "latest_local": latest_local,
+            "behind_local": contest is None and latest_local is not None and reference.contest < latest_local,
+            "officially_verified": provider == "caixa" and report["matched"] == 1}
