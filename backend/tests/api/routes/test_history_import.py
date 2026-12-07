@@ -114,3 +114,35 @@ def test_preview_mixed_modalities_is_read_only(client: TestClient, superuser_tok
     assert result.status_code == 200
     assert result.json() == {"validated": 2, "matched": 0, "missing": 2, "inserted": 0, "dry_run": True}
     assert all(db.get(LotteryDraw, key) is None for key in keys)
+
+
+XLSX_URL = f"{settings.API_V1_STR}/analytics/history/convert-xlsx"
+XLSX_QUERY = {"modality": "lotofacil", "source_url": PAYLOAD["source_url"]}
+
+
+def test_xlsx_requires_admin(client, normal_user_token_headers):
+    assert client.post(XLSX_URL, params=XLSX_QUERY, content=b"invalid",
+                       headers={**normal_user_token_headers, "Content-Type": "application/octet-stream"}).status_code == 403
+
+
+def test_xlsx_conversion_read_only(client, superuser_token_headers, db):
+    import io
+    from openpyxl import Workbook
+    from app.models import LotteryDraw
+
+    assert db.get(LotteryDraw, ("lotofacil", 1)) is None
+    book = Workbook()
+    sheet = book.active
+    sheet.append(["Concurso", "Data Sorteio", *[f"Bola{i}" for i in range(1, 16)]])
+    sheet.append([1, "29/09/2003", *range(1, 16)])
+    buffer = io.BytesIO()
+    book.save(buffer)
+    book.close()
+    headers = {**superuser_token_headers, "Content-Type": "application/octet-stream"}
+    result = client.post(XLSX_URL, params=XLSX_QUERY, content=buffer.getvalue(), headers=headers)
+    assert result.status_code == 200
+    assert result.json()["dry_run"] is True
+    assert result.json()["csv"].splitlines() == PAYLOAD["csv"].splitlines()
+    assert db.get(LotteryDraw, ("lotofacil", 1)) is None
+    assert client.post(XLSX_URL, params=XLSX_QUERY, content=b"invalid", headers=headers).status_code == 422
+    assert client.post(XLSX_URL, params=XLSX_QUERY, content=b"x" * 5_000_001, headers=headers).status_code == 413

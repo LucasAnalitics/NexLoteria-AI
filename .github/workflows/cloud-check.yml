@@ -44,4 +44,4 @@ jobs:
           docker run --rm \
             -v "$PWD/experiments:/tmp/experiments:ro" \
             -v "$PWD/backend/tests/analytics/test_overlap_adjacency.py:/tmp/test_overlap_adjacency.py:ro" \
-            --entrypoint bash nexloteria-cloud:check -c 'PYTHONPATH=/app/backend python -m pytest /tmp/experiments/test_retrospective.py /tmp/experiments/test_integrity.py /tmp/test_overlap_adjacency.py /tmp/experiments/test_benchmark.py /tmp/experiments/test_lab.py /tmp/experiments/test_portfolio.py /tmp/experiments/test_prospective.py /tmp/experiments/test_prospective_monitor.py -q'
+            --entrypoint bash nexloteria-cloud:check -c 'PYTHONPATH=/app/backend python -m pytest /tmp/experiments/test_xlsx_history.py /tmp/experiments/test_retrospective.py /tmp/experiments/test_integrity.py /tmp/test_overlap_adjacency.py /tmp/experiments/test_benchmark.py /tmp/experiments/test_lab.py /tmp/experiments/test_portfolio.py /tmp/experiments/test_prospective.py /tmp/experiments/test_prospective_monitor.py -q'

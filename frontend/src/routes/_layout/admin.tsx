@@ -102,6 +102,7 @@ function historyBatches(csv: string): string[] {
 
 function HistoryImport() {
   const [csv, setCsv] = useState("")
+  const [modality, setModality] = useState("lotofacil")
   const [source, setSource] = useState("")
   const [validated, setValidated] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -219,6 +220,51 @@ function HistoryImport() {
           }
         }} />
       </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Modalidade da planilha Excel
+        <select className="rounded border bg-background p-2" value={modality} disabled={busy} onChange={(e) => { setModality(e.target.value); setValidated(false) }}>
+          <option value="lotofacil">Lotofácil</option>
+          <option value="megasena">Mega-Sena</option>
+          <option value="quina">Quina</option>
+          <option value="lotomania">Lotomania</option>
+          <option value="timemania">Timemania</option>
+          <option value="diadesorte">Dia de Sorte</option>
+        </select>
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Selecionar planilha XLSX (até 5 MB; informe a URL da fonte acima)
+        <input type="file" accept=".xlsx" disabled={busy || !source} onChange={async (e) => {
+          const input = e.currentTarget
+          const file = input.files?.[0]
+          if (!file) return
+          setBusy(true)
+          setValidated(false)
+          setCsv("")
+          setMessage("Convertendo planilha sem gravar...")
+          try {
+            if (file.size > 5000000) throw new Error("Planilha excede 5 MB")
+            const token = localStorage.getItem("access_token")
+            const query = new URLSearchParams({ modality, source_url: source })
+            const response = await fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/history/convert-xlsx?${query}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/octet-stream", Authorization: `Bearer ${token ?? ""}` },
+              body: file,
+              signal: AbortSignal.timeout(60000),
+            })
+            const result = await response.json()
+            if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Planilha recusada")
+            historyBatches(result.csv)
+            setCsv(result.csv)
+            setMessage("Planilha convertida. Nenhuma gravação. Confira a modalidade, origem e valide o CSV.")
+          } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Falha na conversão")
+          } finally {
+            setBusy(false)
+            input.value = ""
+          }
+        }} />
+      </label>
+      <p className="text-xs text-muted-foreground">Excel: primeira aba ativa, primeira linha com Concurso, Data do Sorteio e Bola1, Bola2… (ou Dezena1…). Origem informada pelo usuário; não autenticada.</p>
       <label className="flex flex-col gap-1 text-sm">
         Conteúdo do CSV
         <textarea className="min-h-32 rounded border bg-background p-2 font-mono" value={csv} maxLength={2000000} disabled={busy} onChange={(e) => { setCsv(e.target.value); setValidated(false) }} />
