@@ -27,3 +27,25 @@ def test_import_dry_run(client: TestClient, superuser_token_headers):
 def test_invalid_csv(client: TestClient, superuser_token_headers):
     result = client.post(URL, json={**PAYLOAD, "csv": "invalid"}, headers=superuser_token_headers)
     assert result.status_code == 422
+
+
+def test_import_apply_is_idempotent(client: TestClient, superuser_token_headers, db):
+    from app.models import LotteryDraw
+
+    key = ("lotofacil", 1)
+    assert db.get(LotteryDraw, key) is None, "Requires disposable DB"
+    try:
+        payload = {**PAYLOAD, "apply": True}
+        first = client.post(URL, json=payload, headers=superuser_token_headers)
+        assert first.status_code == 200
+        assert first.json()["inserted"] == 1
+        second = client.post(URL, json=payload, headers=superuser_token_headers)
+        assert second.status_code == 200
+        assert second.json()["inserted"] == 0
+        history = client.get(f"{settings.API_V1_STR}/analytics/history/lotofacil").json()
+        assert history["count"] == 1
+    finally:
+        row = db.get(LotteryDraw, key)
+        if row is not None:
+            db.delete(row)
+            db.commit()
