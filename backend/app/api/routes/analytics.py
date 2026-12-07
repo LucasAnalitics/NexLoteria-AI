@@ -1,13 +1,16 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from pydantic import BaseModel, Field
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy import func
 from sqlmodel import col, select
 
 from app.analytics.probability import describe
 from app.analytics.catalog import catalog
-from app.api.deps import CurrentUser, SessionDep
-from app.analytics.history import DrawRecord
+from app.api.deps import CurrentUser, SessionDep, get_current_active_superuser
+from app.analytics.history import DrawRecord, parse_history
+from app.analytics.import_history import persist_records
 from app.analytics.lab import MAX_RECORDS, lab_report
 from app.models import LotteryDraw, LotterySyncStatus
 from app.core.config import settings
@@ -111,3 +114,24 @@ def data_status(
         "latest_remote_observed": observation.latest_remote if observation else None,
         "freshness_guaranteed": False,
     }
+
+
+class HistoryImportPayload(BaseModel):
+    csv: str = Field(min_length=1, max_length=250_000)
+    source_url: str = Field(max_length=2048)
+    apply: bool = False
+
+
+@router.post("/history/import", dependencies=[Depends(get_current_active_superuser)])
+def import_history_endpoint(
+    payload: HistoryImportPayload,
+) -> dict:
+    """Validate a reviewed canonical CSV and optionally persist it atomically."""
+    try:
+        records = parse_history(payload.csv.encode("utf-8"), payload.source_url)
+        if len(records) > 500:
+            raise ValueError("Limite de 500 concursos por lote")
+        inserted = persist_records(records) if payload.apply else 0
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"validated": len(records), "inserted": inserted, "dry_run": not payload.apply}
