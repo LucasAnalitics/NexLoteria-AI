@@ -177,3 +177,24 @@ def audit_history_endpoint(payload: HistoryAuditPayload, session: SessionDep) ->
         )).all()
         stored.update({(row.modality, row.contest): row for row in rows})
     return compare_reference(records, stored)
+
+
+@router.post("/history/official-check/{modality}", dependencies=[Depends(get_current_active_superuser)])
+def official_check(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    contest: Annotated[int | None, Query(ge=1, le=2147483647)] = None,
+) -> dict:
+    """Fetch one contest from the fixed official host and compare, without writes."""
+    from app.analytics.caixa import fetch
+    from app.analytics.integrity import compare_reference
+    from urllib.error import HTTPError, URLError
+
+    try:
+        reference = fetch(modality, contest)
+    except (HTTPError, URLError, TimeoutError, ValueError):
+        raise HTTPException(status_code=503, detail="Fonte Caixa indisponível ou resposta inválida")
+    existing = session.get(LotteryDraw, (modality, reference.contest))
+    report = compare_reference([reference], {(modality, reference.contest): existing} if existing else {})
+    return {**report, "contest": reference.contest, "source_url": reference.source_url,
+            "source_sha256": reference.source_sha256, "officially_verified": report["matched"] == 1}
