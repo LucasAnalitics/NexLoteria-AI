@@ -145,12 +145,13 @@ def descriptive(
     from app.analytics.descriptive import historical_summary
 
     rows = session.exec(
-        select(LotteryDraw.numbers)
+        select(LotteryDraw.contest, LotteryDraw.numbers)
         .where(LotteryDraw.modality == modality)
         .order_by(col(LotteryDraw.contest).desc())
         .limit(10000)
     ).all()
-    return historical_summary(modality, list(reversed(rows)))
+    ordered = list(reversed(rows))
+    return historical_summary(modality, [row[1] for row in ordered], [row[0] for row in ordered])
 
 
 class HistoryAuditPayload(BaseModel):
