@@ -1,0 +1,1556 @@
+{
+  "protocol": "exact-enumeration-lotofacil-v1",
+  "origin": "mathematical_enumeration_not_historical",
+  "outcomes": 3268760,
+  "groups_per_method": 8,
+  "games_per_group": 5,
+  "seeds": [
+    8001,
+    8002,
+    8003,
+    8004,
+    8005,
+    8006,
+    8007,
+    8008
+  ],
+  "methods": {
+    "uniform": {
+      "portfolio_sha256": "1beeffba453c8b540b8b2254ec429ac5925bd2dfedd1964a8a07575a57d02240",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 10862325,
+      "without_award": 15287755,
+      "any_award_fraction": 0.41538400647340273,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 9415847
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2087401
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 187992
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1325939,
+          "outcomes_without_award": 1942821,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1158678
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 258511
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23418
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1455034,
+          "outcomes_without_award": 1813726,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1235432
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 268001
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1330335,
+          "outcomes_without_award": 1938425,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1162633
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 257723
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23418
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1324539,
+          "outcomes_without_award": 1944221,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1155318
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 260169
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23553
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1410152,
+          "outcomes_without_award": 1858608,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1210343
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 263263
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23454
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1337583,
+          "outcomes_without_award": 1931177,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1163049
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 260275
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23553
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1307228,
+          "outcomes_without_award": 1961532,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1148104
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 255939
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23382
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1371515,
+          "outcomes_without_award": 1897245,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1182290
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 263520
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23589
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    },
+    "diversity": {
+      "portfolio_sha256": "45f415c5471c501d2862aac951854136c6708e7397577dd038ab1ce304fed317",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 12329206,
+      "without_award": 13820874,
+      "any_award_fraction": 0.4714787105813825,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 10321551
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2163104
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 188964
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1530955,
+          "outcomes_without_award": 1737805,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1286160
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 269600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1541221,
+          "outcomes_without_award": 1727539,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1290514
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 270300
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1534654,
+          "outcomes_without_award": 1734106,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1288354
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 269600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1546781,
+          "outcomes_without_award": 1721979,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1290951
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271400
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1552745,
+          "outcomes_without_award": 1716015,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1297857
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 270700
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1532331,
+          "outcomes_without_award": 1736429,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1281751
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1577711,
+          "outcomes_without_award": 1691049,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1311118
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271800
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1512808,
+          "outcomes_without_award": 1755952,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1274846
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 268704
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23589
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    },
+    "cyclic_wheel": {
+      "portfolio_sha256": "a3324356ccafbcd478004e7dcce621619b7364455f5c52f3f239bee74dd6e72d",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 11665040,
+      "without_award": 14485040,
+      "any_award_fraction": 0.44608047088192465,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 10036000
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2124000
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 189000
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1458130,
+          "outcomes_without_award": 1810630,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1254500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 265500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    },
+    "greedy": {
+      "portfolio_sha256": "65290149737fd742c8852cc130b9b7d03ad1259b9019784e37059f9778a88b04",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 12503508,
+      "without_award": 13646572,
+      "any_award_fraction": 0.47814415864119725,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 10404687
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2173100
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 189000
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1556670,
+          "outcomes_without_award": 1712090,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1300065
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 270700
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1567350,
+          "outcomes_without_award": 1701410,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1308315
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 270700
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1572550,
+          "outcomes_without_award": 1696210,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1308376
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271500
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1578031,
+          "outcomes_without_award": 1690729,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1306345
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1562205,
+          "outcomes_without_award": 1706555,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1296653
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272200
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1553393,
+          "outcomes_without_award": 1715367,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1293190
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271800
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1561061,
+          "outcomes_without_award": 1707699,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1299306
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271800
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1552248,
+          "outcomes_without_award": 1716512,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1292437
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 271800
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    },
+    "genetic": {
+      "portfolio_sha256": "ace8b99550d5f39316860c62d2d7d58fcc49e6b3a6f0adfd96f0cc7a5a3efbe7",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 12795072,
+      "without_award": 13355008,
+      "any_award_fraction": 0.48929379948359625,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 10580316
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2181600
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 189000
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1615765,
+          "outcomes_without_award": 1652995,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1333073
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1572605,
+          "outcomes_without_award": 1696155,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1304690
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272200
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1588796,
+          "outcomes_without_award": 1679964,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1314689
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1615680,
+          "outcomes_without_award": 1653080,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1333000
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1593305,
+          "outcomes_without_award": 1675455,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1319258
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1599410,
+          "outcomes_without_award": 1669350,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1322920
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1593831,
+          "outcomes_without_award": 1674929,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1319686
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1615680,
+          "outcomes_without_award": 1653080,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1333000
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    },
+    "annealing": {
+      "portfolio_sha256": "b04aa73396f87a84a0a14edd5d1e987cd7463ec776287e142d4eacf0b8985fe4",
+      "group_outcome_observations": 26150080,
+      "with_any_award": 12984605,
+      "without_award": 13165475,
+      "any_award_fraction": 0.49654169318028857,
+      "ticket_award_events": 13845040,
+      "tiers": [
+        {
+          "matches": 11,
+          "group_outcomes_with_tier": 10714641
+        },
+        {
+          "matches": 12,
+          "group_outcomes_with_tier": 2183600
+        },
+        {
+          "matches": 13,
+          "group_outcomes_with_tier": 189000
+        },
+        {
+          "matches": 14,
+          "group_outcomes_with_tier": 6000
+        },
+        {
+          "matches": 15,
+          "group_outcomes_with_tier": 40
+        }
+      ],
+      "per_group": [
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1626630,
+          "outcomes_without_award": 1642130,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1341500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1626630,
+          "outcomes_without_award": 1642130,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1341500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1626630,
+          "outcomes_without_award": 1642130,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1341500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1620530,
+          "outcomes_without_award": 1648230,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1337850
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1615865,
+          "outcomes_without_award": 1652895,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1333173
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1620530,
+          "outcomes_without_award": 1648230,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1337850
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1626630,
+          "outcomes_without_award": 1642130,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1341500
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 273000
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        },
+        {
+          "outcomes": 3268760,
+          "outcomes_with_any_award": 1621160,
+          "outcomes_without_award": 1647600,
+          "ticket_award_events": 1730630,
+          "tiers": [
+            {
+              "matches": 11,
+              "outcomes_with_tier": 1339768
+            },
+            {
+              "matches": 12,
+              "outcomes_with_tier": 272600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_tier": 23625
+            },
+            {
+              "matches": 14,
+              "outcomes_with_tier": 750
+            },
+            {
+              "matches": 15,
+              "outcomes_with_tier": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Cobertura exata condicional aos grupos fixos e sorteio uniforme, não previsão. Faixas podem se sobrepor; não somar como se fossem independentes."
+}

@@ -1,0 +1,3217 @@
+{
+  "protocol": "lotofacil-fixed-seed-replication-v1",
+  "origin": "mathematical_enumeration_not_historical",
+  "seeds": [
+    16001,
+    16002,
+    16003,
+    16004,
+    16005,
+    16006,
+    16007,
+    16008,
+    16009,
+    16010,
+    16011,
+    16012
+  ],
+  "groups_per_method": 12,
+  "games_per_group": 5,
+  "outcomes_per_group": 3268760,
+  "group_outcome_observations": 313800960,
+  "methods": {
+    "uniform": {
+      "portfolio_sha256": "b8e0daee76a31c8c3801289803629db669f0784e730d3fcedcaf5814894e1949",
+      "coverage_summary": {
+        "mean": 0.4353285853555069,
+        "median": 0.4341231843267783,
+        "min": 0.40811745126592347,
+        "max": 0.4485538858772134,
+        "population_stddev": 0.011173642423049631
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "population_stddev": 0.0
+      },
+      "seeds_above_uniform": 0,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 12,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.4353285853555069,
+            "median": 0.4341231843267783,
+            "min": 0.40811745126592347,
+            "max": 0.4485538858772134,
+            "population_stddev": 0.011173642423049631
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.08850802750890246,
+            "median": 0.08843888814106879,
+            "min": 0.08681548966580599,
+            "max": 0.08984569072064025,
+            "population_stddev": 0.0008813790338449695
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007449078549664093,
+            "median": 0.007458485786659161,
+            "min": 0.0074006656958602035,
+            "max": 0.007458485786659161,
+            "population_stddev": 1.6151023832014153e-05
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1334038,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1334038
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 283779
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24344
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1404032,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1404032
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 286772
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24344
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1403754,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1403754
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 289086
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1466215,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1466215
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 292396
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1418630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1418630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 286420
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24191
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1419459,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1419459
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288124
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24344
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1464639,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1464639
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 293684
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1450084,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1450084
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 291484
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1446180,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1446180
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 292384
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1391776,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1391776
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 289085
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1416099,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1416099
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 287040
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24308
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1460910,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1460910
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 291484
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "diversity": {
+      "portfolio_sha256": "9b36721c4201d140f8bea37fcfd91ac7655d4318ccb00408b07a1c04ba22ea0c",
+      "coverage_summary": {
+        "mean": 0.4743867960123513,
+        "median": 0.47639058848003524,
+        "min": 0.4602540412878278,
+        "max": 0.4830428052227756,
+        "population_stddev": 0.006793064014969117
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.03905821065684438,
+        "median": 0.035673313427721814,
+        "min": 0.019005677994101744,
+        "max": 0.06850426461410442,
+        "population_stddev": 0.014566819667772044
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.4743867960123513,
+            "median": 0.47639058848003524,
+            "min": 0.4602540412878278,
+            "max": 0.4830428052227756,
+            "population_stddev": 0.006793064014969117
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09019992800531904,
+            "median": 0.09027276398389603,
+            "min": 0.08859628727713262,
+            "max": 0.09073165359341157,
+            "population_stddev": 0.0005663796825199519
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.0074575680074401305,
+            "median": 0.007458485786659161,
+            "min": 0.007447472436030789,
+            "max": 0.007458485786659161,
+            "population_stddev": 3.0439293099113745e-06
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1557962,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1557962
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1557222,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1557222
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1578951,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1578951
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1541935,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1541935
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1504460,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1504460
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 289600
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24344
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1567507,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1567507
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1557191,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1557191
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1571261,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1571261
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295280
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1542652,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1542652
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1577566,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1577566
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1528137,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1528137
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294084
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1523035,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1523035
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 293199
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "cyclic_wheel": {
+      "portfolio_sha256": "3bafd5ecef322f38472896e1fb16cf55d2ac9e9a5ace12ca1c47e25fbbe129d9",
+      "coverage_summary": {
+        "mean": 0.44608047088192465,
+        "median": 0.44608047088192465,
+        "min": 0.44608047088192465,
+        "max": 0.44608047088192465,
+        "population_stddev": 0.0
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.010751885526417768,
+        "median": 0.011957286555146301,
+        "min": -0.0024734149952887474,
+        "max": 0.03796301961600118,
+        "population_stddev": 0.011173642423049631
+      },
+      "seeds_above_uniform": 9,
+      "seeds_below_uniform": 3,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.44608047088192465,
+            "median": 0.44608047088192465,
+            "min": 0.44608047088192465,
+            "max": 0.44608047088192465,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.08837602026456516,
+            "median": 0.08837602026456516,
+            "min": 0.08837602026456516,
+            "max": 0.08837602026456516,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1458130,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1458130
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 288880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "greedy": {
+      "portfolio_sha256": "8b7178ba3314a0a4f767d5308e97a1f92d7dc5d42053eeb465de7818303fc626",
+      "coverage_summary": {
+        "mean": 0.47766668400249634,
+        "median": 0.47725544243076884,
+        "min": 0.4745518178147065,
+        "max": 0.48441763849288416,
+        "population_stddev": 0.003130407847453671
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.042338098646989474,
+        "median": 0.04384231329311419,
+        "min": 0.026104700253307023,
+        "max": 0.06643436654878304,
+        "population_stddev": 0.0113331403979618
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.47766668400249634,
+            "median": 0.47725544243076884,
+            "min": 0.4745518178147065,
+            "max": 0.48441763849288416,
+            "population_stddev": 0.003130407847453671
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09051753060283818,
+            "median": 0.0906092830308741,
+            "min": 0.09021157870262729,
+            "max": 0.09073165359341157,
+            "population_stddev": 0.0001730536230517925
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1551196,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1551196
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1551871,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1551871
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1551282,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1551282
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295781
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1551545,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1551545
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1562147,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1562147
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1562562,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1562562
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1571780,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1571780
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296180
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1552461,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1552461
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 294880
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1557920,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1557920
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295280
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1583445,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1583445
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295680
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1573391,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1573391
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1566933,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1566933
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "genetic": {
+      "portfolio_sha256": "4a9d6f2c94564413ff9280c46f7f3e8314a6f82d186a4c3ba71e14e8390523e2",
+      "coverage_summary": {
+        "mean": 0.4830667694579392,
+        "median": 0.4827604351497204,
+        "min": 0.47944816994823725,
+        "max": 0.48769105104076166,
+        "population_stddev": 0.002175220577251893
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.04773818410243232,
+        "median": 0.04908405633940699,
+        "min": 0.030894284071023848,
+        "max": 0.07302524504705149,
+        "population_stddev": 0.011380909249195622
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.4830667694579392,
+            "median": 0.4827604351497204,
+            "min": 0.47944816994823725,
+            "max": 0.48769105104076166,
+            "population_stddev": 0.002175220577251893
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09069341279261861,
+            "median": 0.09073165359341157,
+            "min": 0.09033394926516478,
+            "max": 0.09097639471848652,
+            "population_stddev": 0.00017843885953284155
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1572740,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1572740
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295280
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1573335,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1573335
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295680
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1578146,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1578146
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1567201,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1567201
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1578207,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1578207
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1582835,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1582835
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1583841,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1583841
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1588811,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1588811
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1573771,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1573771
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1594145,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1594145
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1577410,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1577410
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296580
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1577910,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1577910
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 295680
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "annealing": {
+      "portfolio_sha256": "b765f2271c8550c652083c6d1652bc0a2bac53ee5affc24a2519361973778e68",
+      "coverage_summary": {
+        "mean": 0.49691766398675136,
+        "median": 0.4976290703508364,
+        "min": 0.4943051799459122,
+        "max": 0.4976290703508364,
+        "population_stddev": 0.0010823674271861923
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.06158907863124448,
+        "median": 0.063056327169936,
+        "min": 0.048831972980579785,
+        "max": 0.08783820164221295,
+        "population_stddev": 0.010777962888736631
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.49691766398675136,
+            "median": 0.4976290703508364,
+            "min": 0.4943051799459122,
+            "max": 0.4976290703508364,
+            "population_stddev": 0.0010823674271861923
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09095599962473028,
+            "median": 0.09097639471848652,
+            "min": 0.09085402415594905,
+            "max": 0.09097639471848652,
+            "population_stddev": 4.560481604644594e-05
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1621160,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1621160
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1615765,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1615765
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1621160,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1621160
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1620530,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1620530
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid11": {
+      "portfolio_sha256": "9d6ad1daf48bcd6c47608a069790e6a457ccac733232ad6cabe1296b973f7332",
+      "coverage_summary": {
+        "mean": 0.4973341063073867,
+        "median": 0.4976290703508364,
+        "min": 0.4957629192721399,
+        "max": 0.4976290703508364,
+        "population_stddev": 0.0006607319390213147
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.062005520951879826,
+        "median": 0.063056327169936,
+        "min": 0.049075184473623024,
+        "max": 0.08951161908491295,
+        "population_stddev": 0.011033123338841367
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.4973341063073867,
+            "median": 0.4976290703508364,
+            "min": 0.4957629192721399,
+            "max": 0.4976290703508364,
+            "population_stddev": 0.0006607319390213147
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09096619717160839,
+            "median": 0.09097639471848652,
+            "min": 0.09085402415594905,
+            "max": 0.09097639471848652,
+            "population_stddev": 3.3821436776792835e-05
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1620530,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1620530
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1621160,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1621160
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_balanced": {
+      "portfolio_sha256": "9729cea9b7e5fa28b206f1f610c541aedb8c11693ac39b0a2a5feb2ddb8227a2",
+      "coverage_summary": {
+        "mean": 0.4973341063073867,
+        "median": 0.4976290703508364,
+        "min": 0.4957629192721399,
+        "max": 0.4976290703508364,
+        "population_stddev": 0.0006607319390213147
+      },
+      "paired_difference_vs_uniform": {
+        "mean": 0.062005520951879826,
+        "median": 0.063056327169936,
+        "min": 0.048831972980579785,
+        "max": 0.08951161908491295,
+        "population_stddev": 0.01132731067337556
+      },
+      "seeds_above_uniform": 12,
+      "seeds_below_uniform": 0,
+      "seeds_equal_uniform": 0,
+      "thresholds": [
+        {
+          "matches": 11,
+          "summary": {
+            "mean": 0.4973341063073867,
+            "median": 0.4976290703508364,
+            "min": 0.4957629192721399,
+            "max": 0.4976290703508364,
+            "population_stddev": 0.0006607319390213147
+          }
+        },
+        {
+          "matches": 12,
+          "summary": {
+            "mean": 0.09096619717160839,
+            "median": 0.09097639471848652,
+            "min": 0.09085402415594905,
+            "max": 0.09097639471848652,
+            "population_stddev": 3.3821436776792835e-05
+          }
+        },
+        {
+          "matches": 13,
+          "summary": {
+            "mean": 0.007458485786659161,
+            "median": 0.007458485786659161,
+            "min": 0.007458485786659161,
+            "max": 0.007458485786659161,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 14,
+          "summary": {
+            "mean": 0.00023097443678948593,
+            "median": 0.00023097443678948593,
+            "min": 0.00023097443678948593,
+            "max": 0.00023097443678948593,
+            "population_stddev": 0.0
+          }
+        },
+        {
+          "matches": 15,
+          "summary": {
+            "mean": 1.5296320317184497e-06,
+            "median": 1.5296320317184497e-06,
+            "min": 1.5296320317184497e-06,
+            "max": 1.5296320317184497e-06,
+            "population_stddev": 0.0
+          }
+        }
+      ],
+      "ticket_award_events": 20767560,
+      "per_seed": [
+        {
+          "seed": 16001,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16002,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16003,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16004,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16005,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16006,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16007,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16008,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16009,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16010,
+          "outcomes": 3268760,
+          "with_any_award": 1626630,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1626630
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16011,
+          "outcomes": 3268760,
+          "with_any_award": 1621160,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1621160
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 296980
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        },
+        {
+          "seed": 16012,
+          "outcomes": 3268760,
+          "with_any_award": 1620530,
+          "thresholds": [
+            {
+              "matches": 11,
+              "outcomes_with_threshold": 1620530
+            },
+            {
+              "matches": 12,
+              "outcomes_with_threshold": 297380
+            },
+            {
+              "matches": 13,
+              "outcomes_with_threshold": 24380
+            },
+            {
+              "matches": 14,
+              "outcomes_with_threshold": 755
+            },
+            {
+              "matches": 15,
+              "outcomes_with_threshold": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Dispersão descritiva entre grupos fixos, não intervalo de confiança nem prova de desempenho futuro. Nenhuma seleção automática. Todos os grupos incluídos."
+}

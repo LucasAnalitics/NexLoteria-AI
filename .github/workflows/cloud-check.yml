@@ -1,0 +1,24 @@
+name: Cloud build check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'render.yaml'
+      - 'uv.lock'
+      - 'bun.lock'
+      - 'package.json'
+      - '.github/workflows/cloud-check.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application
+        run: docker build -f backend/Dockerfile -t nexloteria-cloud:check .
+      - name: Check startup script
+        run: docker run --rm --entrypoint bash nexloteria-cloud:check -n scripts/cloud-start.sh

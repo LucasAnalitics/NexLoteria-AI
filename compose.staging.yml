@@ -1,0 +1,127 @@
+# Isolated staging stack. Only the application binds localhost.
+# Use --env-file .env.staging -f compose.staging.yml; never mix with dev overrides.
+x-api-env: &api-env
+  PROJECT_NAME: NexLoteria AI - Staging
+  SECRET_KEY: ${NEX_STAGING_SECRET:?Generate staging credentials}
+  FIRST_SUPERUSER: ${NEX_STAGING_ADMIN_EMAIL:?Set admin email}
+  FIRST_SUPERUSER_PASSWORD: ${NEX_STAGING_ADMIN_PASSWORD:?Generate staging credentials}
+  FRONTEND_HOST: ${NEX_STAGING_ORIGIN:-http://127.0.0.1:8088}
+  ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+  NEX_PUBLIC_SIGNUP_ENABLED: ${NEX_PUBLIC_SIGNUP_ENABLED:-false}
+  NEX_BETA_RESEARCH_ENABLED: ${NEX_BETA_RESEARCH_ENABLED:-false}
+  NEX_BETA_GENERATOR_ENABLED: ${NEX_BETA_GENERATOR_ENABLED:-true}
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: nex_owner
+      POSTGRES_PASSWORD: ${NEX_STAGING_OWNER_PASSWORD:?Generate staging credentials}
+      POSTGRES_DB: nex_staging
+    volumes:
+      - staging-db:/var/lib/postgresql
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nex_owner", "-d", "nex_staging"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    image: nexloteria-stage-api:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql://nex_owner:${NEX_STAGING_OWNER_PASSWORD:?Generate staging credentials}@db:5432/nex_staging
+      NEX_STAGING_APP_PASSWORD: ${NEX_STAGING_APP_PASSWORD:?Generate staging credentials}
+      NEX_STAGING_SYNC_PASSWORD: ${NEX_STAGING_SYNC_PASSWORD:?Generate staging credentials}
+    command: ["bash", "-ec", "alembic upgrade head && python scripts/staging_roles.py && python app/initial_data.py"]
+    networks: [data]
+    restart: "no"
+
+  backend:
+    image: nexloteria-stage-api:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *api-env
+      DATABASE_URL: postgresql://nex_app:${NEX_STAGING_APP_PASSWORD:?Generate staging credentials}@db:5432/nex_staging
+    ports:
+      - "127.0.0.1:${NEX_STAGING_PORT:-8088}:8000"
+    networks: [data, web]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/utils/readiness/', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  sync-redis:
+    profiles: [sync]
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: [staging-redis:/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  sync-worker:
+    profiles: [sync]
+    image: nexloteria-stage-sync:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.sync
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      sync-redis:
+        condition: service_healthy
+    environment:
+      NEX_SYNC_DATABASE_URL: postgresql://nex_sync:${NEX_STAGING_SYNC_PASSWORD:?Generate staging credentials}@db:5432/nex_staging
+      NEX_SYNC_REDIS_URL: redis://sync-redis:6379/0
+      NEX_SYNC_ENABLED: ${NEX_SYNC_ENABLED:-0}
+      NEX_SYNC_INTERVAL_SECONDS: ${NEX_SYNC_INTERVAL_SECONDS:-1800}
+      NEX_SYNC_REPAIR_HISTORY: "0"
+    networks: [data, web]
+    restart: unless-stopped
+
+  sync-beat:
+    profiles: [sync]
+    image: nexloteria-stage-sync:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.sync
+    depends_on:
+      sync-redis:
+        condition: service_healthy
+      sync-worker:
+        condition: service_started
+    environment:
+      NEX_SYNC_REDIS_URL: redis://sync-redis:6379/0
+      NEX_SYNC_INTERVAL_SECONDS: ${NEX_SYNC_INTERVAL_SECONDS:-1800}
+    command: ["celery", "-A", "app.sync.worker:app", "beat", "--loglevel=INFO", "--schedule=/home/nexsync/beat/nex-beat"]
+    volumes: [staging-beat:/home/nexsync/beat]
+    networks: [data]
+    restart: unless-stopped
+
+networks:
+  data:
+    internal: true
+  web: {}
+volumes:
+  staging-db:
+  staging-redis:
+  staging-beat:

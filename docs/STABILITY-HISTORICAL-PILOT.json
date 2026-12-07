@@ -1,0 +1,306 @@
+{
+  "protocol": "lotofacil-fixed-seed-replication-historical-v1",
+  "source_url": "https://mundodasloterias.com.br/dados/sorteios-lotofacil.csv",
+  "source_sha256": "c7b84b4c7090f2e39dd6ff815aa23ed486e8683528be2b9aec4f65c634c54f25",
+  "source_status": "declared_not_authenticated",
+  "first_test": 2693,
+  "last_test": 3846,
+  "draw_count": 1154,
+  "seeds": [
+    16001,
+    16002,
+    16003,
+    16004,
+    16005,
+    16006,
+    16007,
+    16008,
+    16009,
+    16010,
+    16011,
+    16012
+  ],
+  "methods": {
+    "uniform": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6033,
+      "portfolios_without_numerical_prize": 7815,
+      "tickets_with_numerical_prize": 7347,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 3,
+          "tickets_with_tier": 3
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 84,
+          "tickets_with_tier": 84
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1069,
+          "tickets_with_tier": 1098
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5196,
+          "tickets_with_tier": 6162
+        }
+      ],
+      "portfolio_sha256": "b8e0daee76a31c8c3801289803629db669f0784e730d3fcedcaf5814894e1949"
+    },
+    "diversity": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6550,
+      "portfolios_without_numerical_prize": 7298,
+      "tickets_with_numerical_prize": 7342,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 2,
+          "tickets_with_tier": 2
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 111,
+          "tickets_with_tier": 111
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1150,
+          "tickets_with_tier": 1157
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5483,
+          "tickets_with_tier": 6072
+        }
+      ],
+      "portfolio_sha256": "9b36721c4201d140f8bea37fcfd91ac7655d4318ccb00408b07a1c04ba22ea0c"
+    },
+    "cyclic_wheel": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6259,
+      "portfolios_without_numerical_prize": 7589,
+      "tickets_with_numerical_prize": 7449,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 3,
+          "tickets_with_tier": 3
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 114,
+          "tickets_with_tier": 114
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1100,
+          "tickets_with_tier": 1142
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5402,
+          "tickets_with_tier": 6190
+        }
+      ],
+      "portfolio_sha256": "3bafd5ecef322f38472896e1fb16cf55d2ac9e9a5ace12ca1c47e25fbbe129d9"
+    },
+    "greedy": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6596,
+      "portfolios_without_numerical_prize": 7252,
+      "tickets_with_numerical_prize": 7317,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 3,
+          "tickets_with_tier": 3
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 114,
+          "tickets_with_tier": 114
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1165,
+          "tickets_with_tier": 1170
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5474,
+          "tickets_with_tier": 6030
+        }
+      ],
+      "portfolio_sha256": "8b7178ba3314a0a4f767d5308e97a1f92d7dc5d42053eeb465de7818303fc626"
+    },
+    "genetic": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6555,
+      "portfolios_without_numerical_prize": 7293,
+      "tickets_with_numerical_prize": 7185,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 2,
+          "tickets_with_tier": 2
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 86,
+          "tickets_with_tier": 86
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1134,
+          "tickets_with_tier": 1138
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5449,
+          "tickets_with_tier": 5959
+        }
+      ],
+      "portfolio_sha256": "4a9d6f2c94564413ff9280c46f7f3e8314a6f82d186a4c3ba71e14e8390523e2"
+    },
+    "annealing": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6886,
+      "portfolios_without_numerical_prize": 6962,
+      "tickets_with_numerical_prize": 7344,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 84,
+          "tickets_with_tier": 84
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1172,
+          "tickets_with_tier": 1172
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5694,
+          "tickets_with_tier": 6088
+        }
+      ],
+      "portfolio_sha256": "b765f2271c8550c652083c6d1652bc0a2bac53ee5affc24a2519361973778e68"
+    },
+    "hybrid11": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6874,
+      "portfolios_without_numerical_prize": 6974,
+      "tickets_with_numerical_prize": 7327,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 1,
+          "tickets_with_tier": 1
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 84,
+          "tickets_with_tier": 84
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1158,
+          "tickets_with_tier": 1158
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5686,
+          "tickets_with_tier": 6084
+        }
+      ],
+      "portfolio_sha256": "9d6ad1daf48bcd6c47608a069790e6a457ccac733232ad6cabe1296b973f7332"
+    },
+    "hybrid_balanced": {
+      "portfolio_draw_observations": 13848,
+      "ticket_draw_observations": 69240,
+      "portfolios_with_any_numerical_prize": 6851,
+      "portfolios_without_numerical_prize": 6997,
+      "tickets_with_numerical_prize": 7289,
+      "tiers": [
+        {
+          "matches": 15,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 14,
+          "portfolios_with_tier": 0,
+          "tickets_with_tier": 0
+        },
+        {
+          "matches": 13,
+          "portfolios_with_tier": 84,
+          "tickets_with_tier": 84
+        },
+        {
+          "matches": 12,
+          "portfolios_with_tier": 1155,
+          "tickets_with_tier": 1155
+        },
+        {
+          "matches": 11,
+          "portfolios_with_tier": 5672,
+          "tickets_with_tier": 6050
+        }
+      ],
+      "portfolio_sha256": "9729cea9b7e5fa28b206f1f610c541aedb8c11693ac39b0a2a5feb2ddb8227a2"
+    }
+  },
+  "note": "Período histórico já estudado; grupo de sementes inédito não torna o período um teste confirmatório independente."
+}

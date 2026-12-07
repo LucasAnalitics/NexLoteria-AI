@@ -1,0 +1,113 @@
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, HTTPException, Query, Response
+from sqlalchemy import func
+from sqlmodel import col, select
+
+from app.analytics.probability import describe
+from app.analytics.catalog import catalog
+from app.api.deps import CurrentUser, SessionDep
+from app.analytics.history import DrawRecord
+from app.analytics.lab import MAX_RECORDS, lab_report
+from app.models import LotteryDraw, LotterySyncStatus
+from app.core.config import settings
+from app.core.release import release_info
+
+router = APIRouter(prefix="/analytics", tags=["analytics"])
+
+
+@router.get("/release")
+def release(response: Response) -> dict:
+    response.headers["Cache-Control"] = "no-store"
+    return release_info()
+
+
+@router.get("/modalities")
+def modalities() -> dict:
+    return {"data": catalog()}
+
+
+@router.get("/probabilities/{modality}")
+def probabilities(modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"]) -> dict:
+    """Theoretical probabilities for one simple ticket, not predictions."""
+    return describe(modality)
+
+
+@router.get("/history/{modality}")
+def history(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 25,
+) -> dict:
+    """Read-only historical results, newest first; empty until verified import."""
+    query = select(LotteryDraw).where(LotteryDraw.modality == modality)
+    data = session.exec(query.order_by(col(LotteryDraw.contest).desc()).offset(offset).limit(limit)).all()
+    count = session.exec(select(func.count()).select_from(LotteryDraw).where(LotteryDraw.modality == modality)).one()
+    return {"data": data, "count": count, "offset": offset, "limit": limit}
+
+
+@router.get("/laboratory/{modality}")
+def laboratory(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    current_user: CurrentUser,
+) -> dict:
+    """Bounded, authenticated, read-only evaluation on the stored history."""
+    if not settings.NEX_BETA_RESEARCH_ENABLED:
+        raise HTTPException(status_code=503, detail="Laboratório em manutenção")
+    query = (
+        select(LotteryDraw)
+        .where(LotteryDraw.modality == modality)
+        .order_by(col(LotteryDraw.contest).asc())
+        .limit(MAX_RECORDS + 1)
+    )
+    rows = session.exec(query).all()
+    records = [
+        DrawRecord(r.modality, r.contest, r.drawn_on, tuple(r.numbers), r.source_url, r.source_sha256)
+        for r in rows
+    ]
+    return lab_report(records, modality)
+
+
+@router.get("/combinations/{modality}")
+def combinations_endpoint(
+    response: Response,
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    current_user: CurrentUser,
+    strategy: Literal["uniform", "diversity"] = "uniform",
+    count: Annotated[int, Query(ge=1, le=10)] = 1,
+) -> dict:
+    """Generate distinct combinations without performing or placing bets."""
+    from app.analytics.generator import generate
+
+    if not settings.NEX_BETA_GENERATOR_ENABLED:
+        raise HTTPException(status_code=503, detail="Gerador em manutenção")
+    response.headers["Cache-Control"] = "no-store"
+    return generate(modality, count, strategy)
+
+@router.get("/data-status/{modality}")
+def data_status(
+    response: Response,
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    current_user: CurrentUser,
+) -> dict:
+    """Read local database only; timestamps describe observations, not live draws."""
+    response.headers["Cache-Control"] = "no-store"
+    count, latest = session.exec(
+        select(func.count(), func.max(LotteryDraw.contest))
+        .select_from(LotteryDraw).where(LotteryDraw.modality == modality)
+    ).one()
+    observation = session.get(LotterySyncStatus, modality)
+    return {
+        "modality": modality,
+        "count": count,
+        "latest_stored": latest,
+        "missing_before_latest_stored": (latest or 0) - count,
+        "last_attempt_state": observation.state if observation else "not_observed",
+        "last_attempt": observation.last_attempt if observation else None,
+        "last_success": observation.last_success if observation else None,
+        "latest_remote_observed": observation.latest_remote if observation else None,
+        "freshness_guaranteed": False,
+    }

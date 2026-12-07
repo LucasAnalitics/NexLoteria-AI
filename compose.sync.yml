@@ -1,0 +1,54 @@
+# Explicit opt-in overlay; no external Redis port.
+services:
+  sync-redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - nex-sync-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks: [sync-private]
+
+  sync-worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.sync
+    image: nexloteria-sync:local
+    depends_on:
+      sync-redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    environment:
+      NEX_SYNC_REDIS_URL: redis://sync-redis:6379/0
+      NEX_SYNC_DATABASE_URL: ${NEX_SYNC_DATABASE_URL:?Set NEX_SYNC_DATABASE_URL to the migrated database}
+      NEX_SYNC_ENABLED: ${NEX_SYNC_ENABLED:-0}
+      NEX_SYNC_INTERVAL_SECONDS: ${NEX_SYNC_INTERVAL_SECONDS:-1800}
+      NEX_SYNC_REPAIR_HISTORY: ${NEX_SYNC_REPAIR_HISTORY:-0}
+    restart: unless-stopped
+    networks: [sync-private, default]
+
+  sync-beat:
+    image: nexloteria-sync:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.sync
+    depends_on:
+      sync-redis:
+        condition: service_healthy
+    environment:
+      NEX_SYNC_REDIS_URL: redis://sync-redis:6379/0
+      NEX_SYNC_INTERVAL_SECONDS: ${NEX_SYNC_INTERVAL_SECONDS:-1800}
+    command: ["celery", "-A", "app.sync.worker:app", "beat", "--loglevel=INFO", "--schedule=/tmp/nex-beat"]
+    restart: unless-stopped
+    networks: [sync-private]
+
+volumes:
+  nex-sync-redis:
+networks:
+  sync-private:
+    internal: true

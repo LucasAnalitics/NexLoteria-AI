@@ -1,0 +1,6 @@
+Lotofácil: média teórica=9.0000, simulada=9.0011
+Mega-Sena: média teórica=0.6000, simulada=0.6020
+Quina: média teórica=0.3125, simulada=0.3130
+Lotomania: média teórica=10.0000, simulada=9.9950
+Timemania: média teórica=0.8750, simulada=0.8792
+Dia de Sorte: média teórica=1.5806, simulada=1.5848

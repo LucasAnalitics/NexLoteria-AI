@@ -1,0 +1,12 @@
+{
+  "state": "remote_stale",
+  "commitment_sha256": "ce970fce2a79cd675f4791ad5051d15128d6aca4e247b0efb4299c73ccfecf54",
+  "first_target": 3848,
+  "last_target": 3897,
+  "collected": 0,
+  "remaining": 50,
+  "timestamp_status": "local_unwitnessed",
+  "interim_scores": false,
+  "checked_at": "2026-12-06T21:47:17.026817+00:00",
+  "latest_official": 3846
+}

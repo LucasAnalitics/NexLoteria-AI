@@ -1,0 +1,3 @@
+Lotofácil: média teórica=9.0000, simulada=9.0011
+Mega-Sena: média teórica=0.6000, simulada=0.6020
+Quina: média teórica=0.3125, simulada=0.3130

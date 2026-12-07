@@ -1,0 +1,313 @@
+{
+  "data_origin": "synthetic_only",
+  "uniform_fixtures": [
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "lotofacil",
+      "canonical_data_sha256": "b1f60a007f7cb9d33c2c0c91c928b5f8babc64ecd9ae6812fdd4cceb0c3286ab",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.24000000000000002,
+          "marginal_log_loss": 0.6730116670092564,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.24027069943289225,
+          "marginal_log_loss": 0.6736536813345367,
+          "brier_delta_vs_uniform": 0.0002706994328922352,
+          "log_loss_delta_vs_uniform": 0.0006420143252803268
+        },
+        "recent_frequency": {
+          "brier": 0.2414077097505669,
+          "marginal_log_loss": 0.6761044478348157,
+          "brier_delta_vs_uniform": 0.0014077097505668934,
+          "log_loss_delta_vs_uniform": 0.0030927808255593048
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.2405170488107026,
+          "marginal_log_loss": 0.6741829636584543,
+          "brier_delta_vs_uniform": 0.0005170488107025806,
+          "log_loss_delta_vs_uniform": 0.001171296649197906
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    },
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "megasena",
+      "canonical_data_sha256": "1a5a1bee073896f786667d40383434db157558b7ad7c6a323d951ee89a8b3bbe",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.09000000000000001,
+          "marginal_log_loss": 0.3250829733914482,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.09050668627039138,
+          "marginal_log_loss": 0.32856122266278026,
+          "brier_delta_vs_uniform": 0.0005066862703913683,
+          "log_loss_delta_vs_uniform": 0.0034782492713320567
+        },
+        "recent_frequency": {
+          "brier": 0.09095616024187453,
+          "marginal_log_loss": 0.33132739475253725,
+          "brier_delta_vs_uniform": 0.000956160241874518,
+          "log_loss_delta_vs_uniform": 0.0062444213610890476
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.0906031167350368,
+          "marginal_log_loss": 0.32914848882917763,
+          "brier_delta_vs_uniform": 0.0006031167350367961,
+          "log_loss_delta_vs_uniform": 0.004065515437729428
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    },
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "quina",
+      "canonical_data_sha256": "890d528b4cc27fb90d725a52252791e51564e189502356b948c0762a77f6c6d3",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.05859375,
+          "marginal_log_loss": 0.2337916587064593,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.05895775572358748,
+          "marginal_log_loss": 0.23672862892574922,
+          "brier_delta_vs_uniform": 0.0003640057235874822,
+          "log_loss_delta_vs_uniform": 0.0029369702192899305
+        },
+        "recent_frequency": {
+          "brier": 0.05938293650793651,
+          "marginal_log_loss": 0.2406490148530514,
+          "brier_delta_vs_uniform": 0.0007891865079365096,
+          "log_loss_delta_vs_uniform": 0.0068573561465921085
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.05904583558376091,
+          "marginal_log_loss": 0.23756898181466735,
+          "brier_delta_vs_uniform": 0.0004520855837609125,
+          "log_loss_delta_vs_uniform": 0.0037773231082080527
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    },
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "lotomania",
+      "canonical_data_sha256": "cb750c61f472fc0d1cfba14fb572bdf9877b66ba1949bf58cd0ca180e74507a3",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.16000000000000003,
+          "marginal_log_loss": 0.5004024235381879,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.16031846250787649,
+          "marginal_log_loss": 0.5014379221938297,
+          "brier_delta_vs_uniform": 0.0003184625078764547,
+          "log_loss_delta_vs_uniform": 0.0010354986556417867
+        },
+        "recent_frequency": {
+          "brier": 0.16143174603174604,
+          "marginal_log_loss": 0.504894756969599,
+          "brier_delta_vs_uniform": 0.0014317460317460062,
+          "log_loss_delta_vs_uniform": 0.0044923334314110885
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.160484515557956,
+          "marginal_log_loss": 0.501870910431714,
+          "brier_delta_vs_uniform": 0.0004845155579559779,
+          "log_loss_delta_vs_uniform": 0.0014684868935260775
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    },
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "timemania",
+      "canonical_data_sha256": "4309b5e57132bf6a841a80fb7d92b227ba124eaffa2d5ad517886fa7deaa7b5c",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.07984374999999999,
+          "marginal_log_loss": 0.2967152565836348,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.07998516593152699,
+          "marginal_log_loss": 0.2975034326068939,
+          "brier_delta_vs_uniform": 0.00014141593152700027,
+          "log_loss_delta_vs_uniform": 0.0007881760232590906
+        },
+        "recent_frequency": {
+          "brier": 0.08066581632653061,
+          "marginal_log_loss": 0.3022101079431662,
+          "brier_delta_vs_uniform": 0.0008220663265306183,
+          "log_loss_delta_vs_uniform": 0.0054948513595314274
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.08015519725533565,
+          "marginal_log_loss": 0.2986737799086429,
+          "brier_delta_vs_uniform": 0.00031144725533566175,
+          "log_loss_delta_vs_uniform": 0.0019585233250081213
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    },
+    {
+      "protocol": "frozen-holdout-v1",
+      "modality": "diadesorte",
+      "canonical_data_sha256": "0b93139c6ecf945d64bc64ba5d41c78614db342e3cc032dd1a2c167a523faad0",
+      "train": {
+        "count": 210,
+        "first": 1,
+        "last": 210
+      },
+      "holdout": {
+        "count": 90,
+        "first": 211,
+        "last": 300
+      },
+      "prior_draws": 20,
+      "recent_draws": 50,
+      "models": {
+        "uniform": {
+          "brier": 0.1748178980228928,
+          "marginal_log_loss": 0.5341593666871499,
+          "brier_delta_vs_uniform": 0.0,
+          "log_loss_delta_vs_uniform": 0.0
+        },
+        "historical_frequency": {
+          "brier": 0.17552463750630828,
+          "marginal_log_loss": 0.5361670995433648,
+          "brier_delta_vs_uniform": 0.0007067394834154861,
+          "log_loss_delta_vs_uniform": 0.0020077328562149166
+        },
+        "recent_frequency": {
+          "brier": 0.1763965162894849,
+          "marginal_log_loss": 0.5388357926209711,
+          "brier_delta_vs_uniform": 0.0015786182665921134,
+          "log_loss_delta_vs_uniform": 0.004676425933821227
+        },
+        "equal_weight_ensemble": {
+          "brier": 0.17553028704857818,
+          "marginal_log_loss": 0.5362242268719751,
+          "brier_delta_vs_uniform": 0.0007123890256853782,
+          "log_loss_delta_vs_uniform": 0.0020648601848252124
+        }
+      },
+      "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+    }
+  ],
+  "artificial_repetition": {
+    "protocol": "frozen-holdout-v1",
+    "modality": "lotofacil",
+    "canonical_data_sha256": "13b26a00278ac90c68177ac8e617e5853a7bba39423b52554ad10ea3b6449814",
+    "train": {
+      "count": 210,
+      "first": 1,
+      "last": 210
+    },
+    "holdout": {
+      "count": 90,
+      "first": 211,
+      "last": 300
+    },
+    "prior_draws": 20,
+    "recent_draws": 50,
+    "models": {
+      "uniform": {
+        "brier": 0.24000000000000002,
+        "marginal_log_loss": 0.6730116670092564,
+        "brier_delta_vs_uniform": 0.0,
+        "log_loss_delta_vs_uniform": 0.0
+      },
+      "historical_frequency": {
+        "brier": 0.001814744801512288,
+        "marginal_log_loss": 0.04267485468419213,
+        "brier_delta_vs_uniform": -0.23818525519848774,
+        "log_loss_delta_vs_uniform": -0.6303368123250643
+      },
+      "recent_frequency": {
+        "brier": 0.019591836734693883,
+        "marginal_log_loss": 0.1480374068037364,
+        "brier_delta_vs_uniform": -0.22040816326530613,
+        "log_loss_delta_vs_uniform": -0.5249742602055201
+      },
+      "equal_weight_ensemble": {
+        "brier": 0.008333011843678873,
+        "marginal_log_loss": 0.09389872931322461,
+        "brier_delta_vs_uniform": -0.23166698815632114,
+        "log_loss_delta_vs_uniform": -0.5791129376960318
+      }
+    },
+    "note": "Avaliação descritiva retrospectiva de probabilidades marginais; diferenças não comprovam capacidade preditiva nem vantagens em faixas de prêmio. Sem ajuste no conjunto de teste, seleção de modelo ou recomendações."
+  }
+}

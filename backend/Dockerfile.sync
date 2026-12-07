@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY backend/sync-requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/app/analytics /app/app/analytics
+COPY backend/app/sync /app/app/sync
+RUN touch /app/app/__init__.py && useradd --system --uid 10001 --create-home nexsync \
+    && mkdir -p /home/nexsync/beat && chown nexsync /home/nexsync/beat
+USER nexsync
+ENV PYTHONUNBUFFERED=1
+CMD ["celery", "-A", "app.sync.worker:app", "worker", "--loglevel=INFO", "--concurrency=1", "-Q", "nex-sync"]
