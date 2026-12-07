@@ -151,3 +151,29 @@ def descriptive(
         .limit(10000)
     ).all()
     return historical_summary(modality, list(reversed(rows)))
+
+
+class HistoryAuditPayload(BaseModel):
+    csv: str = Field(min_length=1, max_length=250_000)
+    source_url: str = Field(max_length=2048)
+
+
+@router.post("/history/audit", dependencies=[Depends(get_current_active_superuser)])
+def audit_history_endpoint(payload: HistoryAuditPayload, session: SessionDep) -> dict:
+    """Compare uploaded reference with stored records; never modify data."""
+    from app.analytics.integrity import compare_reference
+
+    try:
+        records = parse_history(payload.csv.encode("utf-8"), payload.source_url)
+        if len(records) > 500:
+            raise ValueError("Limite de 500 concursos por lote")
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    stored = {}
+    for modality in {record.modality for record in records}:
+        contests = [record.contest for record in records if record.modality == modality]
+        rows = session.exec(select(LotteryDraw).where(
+            LotteryDraw.modality == modality, col(LotteryDraw.contest).in_(contests)
+        )).all()
+        stored.update({(row.modality, row.contest): row for row in rows})
+    return compare_reference(records, stored)
