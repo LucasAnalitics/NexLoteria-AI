@@ -49,3 +49,54 @@ def test_import_apply_is_idempotent(client: TestClient, superuser_token_headers,
         if row is not None:
             db.delete(row)
             db.commit()
+
+
+def test_preview_checks_stored_conflicts_without_writing(
+    client: TestClient, superuser_token_headers, db
+):
+    from app.models import LotteryDraw
+
+    key = ("lotofacil", 1)
+    missing_key = ("lotofacil", 2)
+    assert db.get(LotteryDraw, key) is None, "Requires disposable DB"
+    assert db.get(LotteryDraw, missing_key) is None, "Requires disposable DB"
+    try:
+        first = client.post(URL, json={**PAYLOAD, "apply": True}, headers=superuser_token_headers)
+        assert first.status_code == 200
+        original = db.get(LotteryDraw, key)
+        original_hash = original.source_sha256
+        original_numbers = list(original.numbers)
+        original_date = original.drawn_on
+        header, row = PAYLOAD["csv"].splitlines()
+        new_row = row.replace(",1,2003-09-29,", ",2,2003-10-06,")
+        matching = {**PAYLOAD, "csv": f"{header}\n{new_row}\n{row}\n",
+                    "source_url": "https://example.com/other-reference"}
+        preview = client.post(URL, json=matching, headers=superuser_token_headers)
+        assert preview.status_code == 200
+        assert preview.json() == {"validated": 2, "inserted": 0, "dry_run": True}
+        assert db.get(LotteryDraw, missing_key) is None
+
+        for conflicting_row in (
+            row.replace("14 15", "14 16"),
+            row.replace("2003-09-29", "2003-09-30"),
+        ):
+            conflict = {**matching, "csv": f"{header}\n{new_row}\n{conflicting_row}\n"}
+            for apply in (False, True):
+                rejected = client.post(URL, json={**conflict, "apply": apply},
+                                       headers=superuser_token_headers)
+                assert rejected.status_code == 422
+                assert "Conflito no concurso lotofacil/1" in rejected.json()["detail"]
+                assert db.get(LotteryDraw, missing_key) is None
+        db.expire_all()
+        stored = db.get(LotteryDraw, key)
+        assert stored.source_sha256 == original_hash
+        assert stored.numbers == original_numbers
+        assert stored.drawn_on == original_date
+        assert stored.source_url == PAYLOAD["source_url"]
+    finally:
+        db.rollback()
+        for cleanup_key in (key, missing_key):
+            existing = db.get(LotteryDraw, cleanup_key)
+            if existing is not None:
+                db.delete(existing)
+        db.commit()
