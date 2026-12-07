@@ -151,6 +151,8 @@ function HistoryImport() {
     let completed = 0
     let totalValidated = 0
     let totalInserted = 0
+    let totalMatched = 0
+    let totalMissing = 0
     try {
       const batches = historyBatches(csv)
       const token = localStorage.getItem("access_token")
@@ -168,10 +170,16 @@ function HistoryImport() {
         if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Importação recusada")
         totalValidated += result.validated
         totalInserted += result.inserted
+        totalMatched += result.matched
+        totalMissing += result.missing
         completed += 1
       }
-      setMessage(`${totalValidated} concursos validados; ${totalInserted} novos registros gravados em ${completed} lotes.`)
-      setValidated(!apply)
+      if (apply) {
+        setMessage(`${totalValidated} concursos validados; ${totalMatched} já existentes; ${totalInserted} novos registros gravados em ${completed} lotes.`)
+      } else {
+        setMessage(`${totalValidated} concursos validados; ${totalMatched} já existentes; ${totalMissing} novos a importar. Nenhuma gravação. ${totalMissing === 0 ? "Histórico do arquivo já presente no banco." : "Confira a origem antes de gravar."}`)
+      }
+      setValidated(!apply && totalMissing > 0)
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Falha na importação"
       setMessage(`${detail}. ${completed} lotes concluídos; ${totalInserted} novos registros confirmados. Valide novamente para retomar.`)
