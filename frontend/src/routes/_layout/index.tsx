@@ -50,6 +50,45 @@ const options = [
   { id: "diadesorte", label: "Dia de Sorte" },
 ] as const
 
+type Descriptive = {
+  sample_count: number
+  expected_frequency: number
+  numbers: { number: number; count: number; frequency: number | null; observed_gap: number | null }[]
+  pairs: { numbers: number[]; count: number }[]
+}
+
+function DescriptivePanel({ modality }: { modality: Modality }) {
+  const [report, setReport] = useState<Descriptive | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    const token = localStorage.getItem("access_token")
+    fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/descriptive/${modality}`, {
+      signal: controller.signal, cache: "no-store",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    }).then(res => {
+      if (!res.ok) throw new Error("Consulta indisponível")
+      return res.json() as Promise<Descriptive>
+    }).then(result => { if (!controller.signal.aborted) setReport(result) })
+      .catch(() => { if (!controller.signal.aborted) setFailed(true) })
+    return () => controller.abort()
+  }, [modality])
+  return <article className="rounded-2xl border bg-card p-5 space-y-3">
+    <h2 className="text-lg font-semibold">Estatísticas históricas</h2>
+    <p className="text-sm text-muted-foreground">Frequências observadas, não previsões. Até 10.000 concursos registrados; a origem dos dados pode não estar verificada.</p>
+    {failed ? <p role="alert">Consulta indisponível.</p> : !report ? <p>Calculando...</p> : !report.sample_count ? <p>Nenhum concurso importado. Importe o histórico na administração.</p> : <>
+      <p>{report.sample_count.toLocaleString("pt-BR")} concursos analisados · frequência teórica por dezena: {(report.expected_frequency * 100).toFixed(2)}%</p>
+      <div className="overflow-x-auto"><table className="w-full text-sm text-left">
+        <thead><tr><th>Dezena</th><th>Ocorrências</th><th>Frequência</th><th>Ausência (registros)</th></tr></thead>
+        <tbody>{report.numbers.map(n => <tr key={n.number} className="border-t"><td className="py-2">{String(n.number).padStart(2,"0")}</td><td>{n.count}</td><td>{n.frequency === null ? "—" : (n.frequency * 100).toFixed(2) + "%"}</td><td>{n.observed_gap ?? "Não observada"}</td></tr>)}</tbody>
+      </table></div>
+      <h3 className="font-semibold">Coocorrências históricas</h3>
+      <p className="text-sm text-muted-foreground">Pares mais observados na amostra; isso não indica maior chance futura.</p>
+      <div className="grid gap-2 sm:grid-cols-2">{report.pairs.map(p => <div key={p.numbers.join("-")} className="rounded-lg border p-2 text-sm">{p.numbers.join(" + ")} · {p.count} registros</div>)}</div>
+    </>}
+  </article>
+}
+
 function Dashboard() {
   const releaseQuery = useRelease()
   const release = releaseQuery.isError ? undefined : releaseQuery.data
@@ -210,6 +249,7 @@ function Dashboard() {
           )}
         </div>
       </article>
+      <DescriptivePanel key={modality} modality={modality} />
       {release?.generator_enabled ? <Generator key={`generator-${modality}`} modality={modality} /> :
         <article className="rounded-2xl border bg-card p-5">
           <h2 className="font-semibold">Gerador de combinações</h2>
