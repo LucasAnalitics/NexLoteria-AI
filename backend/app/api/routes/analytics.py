@@ -135,3 +135,19 @@ def import_history_endpoint(
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return {"validated": len(records), "inserted": inserted, "dry_run": not payload.apply}
+
+@router.get("/descriptive/{modality}")
+def descriptive(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    current_user: CurrentUser,
+) -> dict:
+    from app.analytics.descriptive import historical_summary
+
+    rows = session.exec(
+        select(LotteryDraw.numbers)
+        .where(LotteryDraw.modality == modality)
+        .order_by(col(LotteryDraw.contest).desc())
+        .limit(10000)
+    ).all()
+    return historical_summary(modality, list(reversed(rows)))
