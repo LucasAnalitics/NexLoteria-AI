@@ -75,6 +75,30 @@ function Admin() {
 }
 
 
+function historyBatches(csv: string): string[] {
+  const [header, ...lines] = csv.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/)
+  if (header !== "modalidade,concurso,data,dezenas") throw new Error("Cabeçalho CSV inválido")
+  const rows = lines.filter((line) => line.trim() !== "")
+  if (!rows.length || rows.length > 10000) throw new Error("Informe de 1 a 10.000 concursos")
+  const keys = new Set<string>()
+  for (const [index, row] of rows.entries()) {
+    const fields = row.split(",")
+    if (fields.length !== 4 || !/^[a-z]+$/i.test(fields[0].trim()) || !/^\d+$/.test(fields[1].trim()) || !/^\d{4}-\d{2}-\d{2}$/.test(fields[2]) || !/^\d+( +\d+)*$/.test(fields[3])) {
+      throw new Error(`Registro ${index + 1}: use CSV canônico, sem aspas e sem quebras internas`)
+    }
+    const key = `${fields[0].trim().toLowerCase()}/${Number(fields[1])}`
+    if (keys.has(key)) throw new Error(`Concurso duplicado: ${key}`)
+    keys.add(key)
+  }
+  const batches: string[] = []
+  for (let i = 0; i < rows.length; i += 500) {
+    const batch = [header, ...rows.slice(i, i + 500)].join("\n")
+    if (new TextEncoder().encode(batch).length > 250000) throw new Error("Lote excede o limite de tamanho")
+    batches.push(batch)
+  }
+  return batches
+}
+
 function HistoryImport() {
   const [csv, setCsv] = useState("")
   const [source, setSource] = useState("")
@@ -86,22 +110,33 @@ function HistoryImport() {
     setBusy(true)
     setMessage("")
     setValidated(false)
+    let completed = 0
+    let totalValidated = 0
+    let totalInserted = 0
     try {
+      const batches = historyBatches(csv)
       const token = localStorage.getItem("access_token")
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/history/import`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token ?? ""}` },
-          body: JSON.stringify({ csv, source_url: source, apply }),
-        },
-      )
-      const result = await response.json()
-      if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Importação recusada")
-      setMessage(`${result.validated} concursos validados; ${result.inserted} novos registros gravados.`)
+      for (const batch of batches) {
+        setMessage(`Lote ${completed + 1} de ${batches.length}...`)
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/history/import`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token ?? ""}` },
+            body: JSON.stringify({ csv: batch, source_url: source, apply }),
+          },
+        )
+        const result = await response.json()
+        if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "Importação recusada")
+        totalValidated += result.validated
+        totalInserted += result.inserted
+        completed += 1
+      }
+      setMessage(`${totalValidated} concursos validados; ${totalInserted} novos registros gravados em ${completed} lotes.`)
       setValidated(!apply)
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Falha na importação")
+      const detail = error instanceof Error ? error.message : "Falha na importação"
+      setMessage(`${detail}. ${completed} lotes concluídos; ${totalInserted} novos registros confirmados. Valide novamente para retomar.`)
     } finally {
       setBusy(false)
     }
@@ -110,20 +145,43 @@ function HistoryImport() {
   return (
     <section className="flex flex-col gap-3 rounded-lg border p-4">
       <h2 className="text-xl font-semibold">Importar histórico</h2>
-      <p className="text-sm text-muted-foreground">CSV revisado, até 500 concursos por lote. Cabeçalho: modalidade,concurso,data,dezenas. Datas AAAA-MM-DD; dezenas separadas por espaço. Valide antes de gravar.</p>
+      <p className="text-sm text-muted-foreground">CSV revisado, até 10.000 concursos por arquivo; divisão automática em lotes de 500. Cada lote é gravado separadamente. Cabeçalho: modalidade,concurso,data,dezenas. Datas AAAA-MM-DD; dezenas separadas por espaço. Valide antes de gravar.</p>
       <label className="flex flex-col gap-1 text-sm">
         URL HTTPS da fonte
         <input className="rounded border bg-background p-2" type="url" value={source} disabled={busy} onChange={(e) => { setSource(e.target.value); setValidated(false) }} />
       </label>
       <label className="flex flex-col gap-1 text-sm">
+        Selecionar arquivo CSV (até 2 MB)
+        <input type="file" accept=".csv,text/csv" disabled={busy} onChange={async (e) => {
+          const input = e.currentTarget
+          const file = input.files?.[0]
+          if (!file) return
+          setValidated(false)
+          setBusy(true)
+          try {
+            if (file.size > 2000000) throw new Error("Arquivo excede 2 MB")
+            const value = await file.text()
+            historyBatches(value)
+            setCsv(value)
+            setMessage(`Arquivo carregado: ${file.name}. Valide antes de gravar.`)
+          } catch (error) {
+            setCsv("")
+            setMessage(error instanceof Error ? error.message : "Falha ao ler arquivo")
+          } finally {
+            setBusy(false)
+            input.value = ""
+          }
+        }} />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
         Conteúdo do CSV
-        <textarea className="min-h-32 rounded border bg-background p-2 font-mono" value={csv} maxLength={250000} disabled={busy} onChange={(e) => { setCsv(e.target.value); setValidated(false) }} />
+        <textarea className="min-h-32 rounded border bg-background p-2 font-mono" value={csv} maxLength={2000000} disabled={busy} onChange={(e) => { setCsv(e.target.value); setValidated(false) }} />
       </label>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="rounded border px-4 py-2 disabled:opacity-50" disabled={busy || !csv || !source} onClick={() => void run(false)}>Validar CSV</button>
         <button type="button" className="rounded bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50" disabled={busy || !validated} onClick={() => void run(true)}>Gravar histórico</button>
       </div>
-      <p role="status" className="text-sm">{busy ? "Processando..." : message}</p>
+      <p role="status" className="text-sm">{message || (busy ? "Processando..." : "")}</p>
     </section>
   )
 }
