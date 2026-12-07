@@ -69,10 +69,16 @@ def collect(manifest, root: Path, *, getter=fetch_raw, pause=time.sleep):
             return {"state":"busy","commitment_sha256":digest}
         pause_path=directory/"provider-pause.json"
         responses={}
+        previous_date=p["latest_observed_date"]
         for i in range(start,stop+1):
             path=directory/f"{i}.archive.json"
             if path.exists():
-                responses[i]=_read_archive(path,i)
+                raw=_read_archive(path,i)
+                archived_date=parse_response(raw,"lotofacil",i).drawn_on.isoformat()
+                if archived_date<previous_date:
+                    raise ValueError("Datas do arquivo coletado fora de ordem")
+                previous_date=archived_date
+                responses[i]=raw
         def progress(state,**extra):
             result={"state":state,"commitment_sha256":digest,"first_target":start,
                     "last_target":stop,"collected":len(responses),"remaining":WINDOW-len(responses),

@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
@@ -62,3 +64,35 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(r["collected"],0)
     def test_stale(self):
         self.assertEqual(self.cycle(self.getter(99))["state"],"remote_stale")
+
+    def test_archive_dates_validated_before_network(self):
+        self.cycle(self.getter(102))
+        folder=self.root/self.manifest["commitment_sha256"]
+        path=folder/"101.archive.json"
+        doc=json.loads(path.read_text())
+        raw=json.loads(base64.b64decode(doc["raw_base64"]))
+        raw["dataApuracao"]="02/01/2020"
+        changed=json.dumps(raw).encode()
+        doc["raw_base64"]=base64.b64encode(changed).decode("ascii")
+        doc["sha256"]=hashlib.sha256(changed).hexdigest()
+        path.write_text(json.dumps(doc))
+        self.calls.clear()
+        with self.assertRaisesRegex(ValueError,"fora de ordem"):
+            self.cycle(self.getter(103))
+        self.assertEqual(self.calls,[])
+        self.assertFalse((folder/"103.archive.json").exists())
+
+    def test_archive_older_than_manifest_rejected(self):
+        self.cycle(self.getter(101))
+        path=self.root/self.manifest["commitment_sha256"]/"101.archive.json"
+        doc=json.loads(path.read_text())
+        raw=json.loads(base64.b64decode(doc["raw_base64"]))
+        raw["dataApuracao"]="31/12/2019"
+        changed=json.dumps(raw).encode()
+        doc["raw_base64"]=base64.b64encode(changed).decode("ascii")
+        doc["sha256"]=hashlib.sha256(changed).hexdigest()
+        path.write_text(json.dumps(doc))
+        self.calls.clear()
+        with self.assertRaisesRegex(ValueError,"fora de ordem"):
+            self.cycle(self.getter(102))
+        self.assertEqual(self.calls,[])
