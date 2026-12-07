@@ -18,30 +18,48 @@ def main() -> None:
     print(f"Importação concluída: {persist_records(records)} novos concursos")
 
 
-def persist_records(records: list[DrawRecord], *, dry_run: bool = False) -> int:
-    """Check conflicts; optionally insert atomically without overwriting prior draws."""
-    from sqlmodel import Session
+def review_records(records: list[DrawRecord], *, dry_run: bool = True) -> dict[str, int]:
+    """Compare a validated batch first, then insert missing draws only if requested."""
+    from sqlmodel import Session, col, select
 
     from app.core.db import engine
     from app.models import LotteryDraw
 
-    inserted = 0
+    contests_by_modality: dict[str, list[int]] = {}
+    for record in records:
+        contests_by_modality.setdefault(record.modality, []).append(record.contest)
+
     with Session(engine) as session:
+        stored = {}
+        for modality, contests in contests_by_modality.items():
+            for start in range(0, len(contests), 500):
+                rows = session.exec(select(LotteryDraw).where(
+                    LotteryDraw.modality == modality,
+                    col(LotteryDraw.contest).in_(contests[start:start + 500]),
+                )).all()
+                stored.update({(row.modality, row.contest): row for row in rows})
+
+        missing = []
         for record in records:
-            existing = session.get(LotteryDraw, (record.modality, record.contest))
-            if existing is not None:
-                if existing.drawn_on != record.drawn_on or existing.numbers != list(record.numbers):
-                    raise ValueError(f"Conflito no concurso {record.modality}/{record.contest}; nenhuma alteração confirmada")
-                continue
-            if dry_run:
-                continue
-            session.add(LotteryDraw(modality=record.modality, contest=record.contest,
-                                   drawn_on=record.drawn_on, numbers=list(record.numbers),
-                                   source_url=record.source_url, source_sha256=record.source_sha256))
-            inserted += 1
+            existing = stored.get((record.modality, record.contest))
+            if existing is None:
+                missing.append(record)
+            elif existing.drawn_on != record.drawn_on or existing.numbers != list(record.numbers):
+                raise ValueError(f"Conflito no concurso {record.modality}/{record.contest}; nenhuma alteração confirmada")
+
         if not dry_run:
+            for record in missing:
+                session.add(LotteryDraw(modality=record.modality, contest=record.contest,
+                                       drawn_on=record.drawn_on, numbers=list(record.numbers),
+                                       source_url=record.source_url, source_sha256=record.source_sha256))
             session.commit()
-    return inserted
+        return {"matched": len(records) - len(missing), "missing": len(missing),
+                "inserted": 0 if dry_run else len(missing)}
+
+
+def persist_records(records: list[DrawRecord], *, dry_run: bool = False) -> int:
+    """Preserve the CLI import contract; no overwrites."""
+    return review_records(records, dry_run=dry_run)["inserted"]
 
 
 if __name__ == "__main__":
