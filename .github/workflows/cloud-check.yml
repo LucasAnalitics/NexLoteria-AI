@@ -22,3 +22,19 @@ jobs:
         run: docker build -f backend/Dockerfile -t nexloteria-cloud:check .
       - name: Check startup script
         run: docker run --rm --entrypoint bash nexloteria-cloud:check -n scripts/cloud-start.sh
+      - name: Test cloud history import with disposable PostgreSQL
+        run: |
+          docker network create nex-check
+          docker run -d --name nex-check-db --network nex-check -e POSTGRES_PASSWORD=ci_test_password -e POSTGRES_DB=nex_check postgres:18
+          for i in $(seq 1 30); do
+            if docker exec nex-check-db pg_isready -U postgres -d nex_check; then break; fi
+            sleep 2
+          done
+          docker run --rm --network nex-check \
+            -e PROJECT_NAME=NexLoteriaCI \
+            -e SECRET_KEY=ci-only-secret-not-for-production \
+            -e FIRST_SUPERUSER=admin@example.com \
+            -e FIRST_SUPERUSER_PASSWORD=ci-only-admin-password \
+            -e DATABASE_URL=postgresql://postgres:ci_test_password@nex-check-db:5432/nex_check \
+            -v "$PWD/backend/tests:/app/backend/tests:ro" \
+            --entrypoint bash nexloteria-cloud:check -c 'alembic upgrade head && python -m pytest tests/api/routes/test_history_import.py -q'
