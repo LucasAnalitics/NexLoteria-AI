@@ -12,7 +12,7 @@ x-api-env: &api-env
   NEX_BETA_GENERATOR_ENABLED: ${NEX_BETA_GENERATOR_ENABLED:-true}
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     environment:
       POSTGRES_USER: nex_owner
       POSTGRES_PASSWORD: ${NEX_STAGING_OWNER_PASSWORD:?Generate staging credentials}
