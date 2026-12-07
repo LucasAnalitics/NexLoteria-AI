@@ -192,8 +192,19 @@ def official_check(
 
     try:
         reference = fetch(modality, contest)
-    except (HTTPError, URLError, TimeoutError, ValueError):
-        raise HTTPException(status_code=503, detail="Fonte Caixa indisponível ou resposta inválida")
+    except HTTPError as exc:
+        raise HTTPException(
+            status_code=503, detail=f"Fonte Caixa retornou HTTP {exc.code}; nenhuma gravação."
+        ) from exc
+    except TimeoutError as exc:
+        raise HTTPException(status_code=503, detail="Tempo limite da consulta Caixa; nenhuma gravação.") from exc
+    except URLError as exc:
+        reason = type(exc.reason).__name__
+        # Do not expose arbitrary upstream messages, URLs or proxy configuration.
+        category = reason if reason in {"TimeoutError", "SSLCertVerificationError", "gaierror", "ConnectionRefusedError", "ConnectionResetError"} else "erro de rede"
+        raise HTTPException(status_code=503, detail=f"Falha de conexão com Caixa ({category}); nenhuma gravação.") from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=503, detail="Resposta Caixa inválida: JSON, formato ou identidade do concurso; nenhuma gravação.") from exc
     existing = session.get(LotteryDraw, (modality, reference.contest))
     report = compare_reference([reference], {(modality, reference.contest): existing} if existing else {})
     return {**report, "contest": reference.contest, "source_url": reference.source_url,
