@@ -50,7 +50,9 @@ const options = [
   { id: "diadesorte", label: "Dia de Sorte" },
 ] as const
 
+type OverlapPeriod = { count: number; mean: number | null; null_margin_95: number | null }
 type Descriptive = {
+  retrospective?: { expected_mean: number; overall: OverlapPeriod; early: OverlapPeriod; late: OverlapPeriod; distribution: { matches: number; observed: number; expected: number }[] }
   sample_count: number
   expected_frequency: number
   numbers: { number: number; count: number; frequency: number | null; observed_gap: number | null }[]
@@ -82,6 +84,23 @@ function DescriptivePanel({ modality }: { modality: Modality }) {
         <thead><tr><th>Dezena</th><th>Ocorrências</th><th>Frequência</th><th>Ausência (registros)</th></tr></thead>
         <tbody>{report.numbers.map(n => <tr key={n.number} className="border-t"><td className="py-2">{String(n.number).padStart(2,"0")}</td><td>{n.count}</td><td>{n.frequency === null ? "—" : (n.frequency * 100).toFixed(2) + "%"}</td><td>{n.observed_gap ?? "Não observada"}</td></tr>)}</tbody>
       </table></div>
+      {report.retrospective && <section className="space-y-3 rounded-xl border p-4">
+        <h3 className="font-semibold">Auditoria retrospectiva · repetição de dezenas</h3>
+        <p className="text-sm text-muted-foreground">Comparação entre registros sucessivos (podem existir lacunas) e o modelo uniforme independente. Não é uma previsão.</p>
+        <p className="text-sm">Média teórica: {report.retrospective.expected_mean.toFixed(3)}</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {([["Total", report.retrospective.overall], ["Primeira metade", report.retrospective.early], ["Segunda metade", report.retrospective.late]] as const).map(([label, period]) => <div key={label} className="rounded-lg border p-3">
+            <p className="text-sm">{label} · {period.count} pares</p>
+            <p className="text-xl font-semibold">{period.mean?.toFixed(3) ?? "—"}</p>
+            <p className="text-xs text-muted-foreground">{period.null_margin_95 === null ? "Amostra insuficiente para faixa aproximada" : "Faixa nula aproximada de 95%: " + (report.retrospective!.expected_mean - period.null_margin_95).toFixed(3) + " – " + (report.retrospective!.expected_mean + period.null_margin_95).toFixed(3)}</p>
+          </div>)}
+        </div>
+        <div className="overflow-x-auto"><table className="w-full text-sm text-left">
+          <thead><tr><th>Repetidas</th><th>Observado</th><th>Esperado</th></tr></thead>
+          <tbody>{report.retrospective.distribution.map(row => <tr key={row.matches} className="border-t"><td className="py-1">{row.matches}</td><td>{row.observed}</td><td>{row.expected.toFixed(2)}</td></tr>)}</tbody>
+        </table></div>
+        <p className="text-xs text-muted-foreground">Faixas aproximadas individuais, sem ajuste por múltiplas comparações. Diferenças não demonstram vantagem preditiva nem comprovam aleatoriedade.</p>
+      </section>}
       <h3 className="font-semibold">Coocorrências históricas</h3>
       <p className="text-sm text-muted-foreground">Pares mais observados na amostra; isso não indica maior chance futura.</p>
       <div className="grid gap-2 sm:grid-cols-2">{report.pairs.map(p => <div key={p.numbers.join("-")} className="rounded-lg border p-2 text-sm">{p.numbers.join(" + ")} · {p.count} registros</div>)}</div>
