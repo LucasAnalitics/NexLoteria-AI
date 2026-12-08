@@ -10,6 +10,7 @@ from app.analytics.lab import MAX_RECORDS
 from app.analytics.probability import MODALITIES
 from app.analytics.research_report import research_report
 from app.analytics.research_storage import store_report
+from app.analytics.research_repository import save_report
 from app.core.config import settings
 from app.core.db import engine
 from app.models import LotteryDraw
@@ -34,6 +35,9 @@ def run(modality: str, directory: Path) -> dict:
     status = report["quality"]["status"]
     if status != "ready":
         return {"modality": modality, "status": status, "stored": False}
+    with Session(engine) as session:
+        save_report(session, report)
+        session.commit()
     path = store_report(directory, report)
     return {"modality": modality, "status": status, "stored": True,
             "filename": path.name}
