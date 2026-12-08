@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState } from "react"
 import { useRelease } from "@/hooks/useRelease"
 import { Generator } from "@/components/Analytics/Generator"
 
+const ScientificReport = lazy(() => import("@/components/Analytics/ScientificReport").then(m => ({ default: m.ScientificReport })))
 const Laboratory = lazy(() => import("@/components/Analytics/Laboratory").then(m => ({ default: m.Laboratory })))
 const MonteCarlo = lazy(() => import("@/components/Analytics/MonteCarlo").then(m => ({ default: m.MonteCarlo })))
 const HybridResearch = lazy(() => import("@/components/Analytics/HybridResearch").then(m => ({ default: m.HybridResearch })))
@@ -283,6 +284,7 @@ function Dashboard() {
         </button> : <p className="text-sm text-muted-foreground">Pesquisa não liberada neste ambiente.</p>}
       </article>
       {release?.research_enabled && researchOpen && <Suspense fallback={<p className="text-sm text-muted-foreground">Carregando pesquisa...</p>}>
+        <ScientificReport key={`scientific-${modality}`} modality={modality} />
         <Laboratory key={modality} modality={modality} />
         <MonteCarlo modality={modality} />
         {modality === "lotofacil" && <HybridResearch />}

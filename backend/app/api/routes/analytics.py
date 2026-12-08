@@ -249,3 +249,60 @@ def official_check(
             "latest_local": latest_local,
             "behind_local": contest is None and latest_local is not None and reference.contest < latest_local,
             "officially_verified": provider == "caixa" and report["matched"] == 1}
+
+
+@router.get("/research/{modality}/{digest}")
+def research_snapshot(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    digest: str,
+    session: SessionDep,
+    current_user: CurrentUser,
+    response: Response,
+) -> dict:
+    """Retrieve an explicitly identified historical research snapshot."""
+    from app.analytics.research_repository import load_report
+
+    response.headers["Cache-Control"] = "no-store"
+    if not settings.NEX_BETA_RESEARCH_ENABLED:
+        raise HTTPException(status_code=503, detail="Laboratório em manutenção")
+    try:
+        report = load_report(session, modality, digest)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Identificador inválido") from exc
+    if report is None:
+        raise HTTPException(status_code=404, detail="Relatório ainda não disponível")
+    return report
+
+
+@router.get("/research/{modality}")
+def current_research_snapshot(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    session: SessionDep,
+    current_user: CurrentUser,
+    response: Response,
+) -> dict:
+    """Return a stored report only when it matches the current history."""
+    from hashlib import sha256
+    from app.analytics.lab import declared_caixa
+    from app.analytics.research_repository import load_report
+
+    response.headers["Cache-Control"] = "no-store"
+    if not settings.NEX_BETA_RESEARCH_ENABLED:
+        raise HTTPException(status_code=503, detail="Laboratório em manutenção")
+    rows = session.exec(
+        select(LotteryDraw).where(LotteryDraw.modality == modality)
+        .order_by(col(LotteryDraw.contest).asc()).limit(MAX_RECORDS + 1)
+    ).all()
+    records = [
+        DrawRecord(r.modality, r.contest, r.drawn_on, tuple(r.numbers),
+                   r.source_url, r.source_sha256) for r in rows
+    ]
+    if not 200 <= len(records) <= MAX_RECORDS or not all(map(declared_caixa, records)):
+        return {"status": "unavailable", "report": None}
+    canonical = "\n".join(
+        f"{r.modality},{r.contest},{r.drawn_on.isoformat()},{' '.join(map(str, sorted(r.numbers)))}"
+        for r in records
+    ).encode("utf-8")
+    digest = sha256(canonical).hexdigest()
+    report = load_report(session, modality, digest)
+    return {"status": "ready" if report else "pending", "report": report}
