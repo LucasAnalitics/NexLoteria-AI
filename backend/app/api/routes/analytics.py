@@ -249,3 +249,26 @@ def official_check(
             "latest_local": latest_local,
             "behind_local": contest is None and latest_local is not None and reference.contest < latest_local,
             "officially_verified": provider == "caixa" and report["matched"] == 1}
+
+
+@router.get("/research/{modality}/{digest}")
+def research_snapshot(
+    modality: Literal["lotofacil", "megasena", "quina", "lotomania", "timemania", "diadesorte"],
+    digest: str,
+    session: SessionDep,
+    current_user: CurrentUser,
+    response: Response,
+) -> dict:
+    """Retrieve an explicitly identified historical research snapshot."""
+    from app.analytics.research_repository import load_report
+
+    response.headers["Cache-Control"] = "no-store"
+    if not settings.NEX_BETA_RESEARCH_ENABLED:
+        raise HTTPException(status_code=503, detail="Laboratório em manutenção")
+    try:
+        report = load_report(session, modality, digest)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Identificador inválido") from exc
+    if report is None:
+        raise HTTPException(status_code=404, detail="Relatório ainda não disponível")
+    return report
