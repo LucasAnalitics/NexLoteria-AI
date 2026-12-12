@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>NexLoteria AI • Lotofácil</title>
+<style>
+*{box-sizing:border-box}body{background:#081322;color:#ebf5ff;font:16px/1.55 system-ui;margin:5vh auto;padding:0 18px;max-width:870px}header,b{color:#62efca}header{letter-spacing:3px;font-weight:bold}section{background:#102238;border:1px solid #28405c;padding:clamp(14px,3vw,28px);border-radius:20px;margin:18px 0}h1,h2{margin:8px 0}p,small{color:#bacce0}button,label{display:inline-block;padding:12px 18px;border:0;background:#62efca;color:#081322;border-radius:10px;font:bold 15px system-ui;cursor:pointer;margin:5px 4px 5px 0}label,#save{background:#d3e6ff}i{display:inline-grid;place-items:center;background:#214664;border-radius:50%;width:38px;height:38px;margin:3px;font:600 16px system-ui}article{border-top:1px solid #34506e;padding:14px 0}#chart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}aside{padding:6px;background:#193653;border-radius:6px;font-size:14px}#msg{color:#ffce85}@media(max-width:560px){#chart{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header>NEXORA / NEXLOTERIA AI</header><h1>Lotofácil · Laboratório</h1>
+<p>Simulação local. Cada combinação tem a mesma chance em um sorteio uniforme e independente. Confira o último concurso antes de gerar.</p>
+<section><b id="info">Carregue o histórico</b><p>CSV completo desde o concurso 1, com cabeçalho modalidade,concurso,data,dezenas. Use datas AAAA-MM-DD e 15 dezenas separadas por espaços.</p>
+<label>Importar CSV<input hidden type=file id=file accept=".csv"></label> <button id=go disabled>Gerar jogo de teste</button><div id=msg role=status></div></section>
+<section><h2>Jogos registrados</h2><p>Guardados neste navegador. Exporte uma cópia antes de mudar de dispositivo ou arquivo.</p><div id=log></div><button id=save>Exportar JSON</button></section>
+<section><h2>Frequência histórica</h2><p>Percentual dos concursos em que cada dezena apareceu. Não prevê o próximo resultado.</p><div id=chart></div></section>
+<script>
+const $=id=>document.getElementById(id), key='nex.loto.v1'
+let draws=[],games=[],embedded=/*BASE*/""
+try{games=JSON.parse(localStorage.getItem(key)||'[]')}catch{$('msg').textContent='Armazenamento indisponível. Exporte o JSON.'}
+function parse(raw){
+ const [head,...lines]=raw.trim().split(/\r?\n/)
+ if(head!=='modalidade,concurso,data,dezenas'||!lines.length)throw Error('Cabeçalho inválido ou arquivo vazio.')
+ let last=''
+ return lines.map((line,i)=>{
+ const [m,n,d,s,...extra]=line.trim().split(','),a=(s||'').trim().split(/\s+/).map(Number)
+ if(extra.length||m!=='lotofacil'||n!==String(i+1)||!/^\d{4}-\d\d-\d\d$/.test(d)||d<last||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||d>new Date().toISOString().slice(0,10)||a.length!==15||new Set(a).size!==15||a.some(x=>!Number.isInteger(x)||x<1||x>25))throw Error('Verifique a linha '+(i+2)+'.')
+ last=d
+ return {d,a:a.sort((x,y)=>x-y)}
+ })
+}
+function render(){
+ $('log').replaceChildren()
+ for(const g of games){
+ const el=document.createElement('article'),r=draws[g.target-1]
+ el.textContent='Concurso '+g.target+' · '+(r?g.nums.filter(x=>r.a.includes(x)).length+' acertos': 'sem resultado na base')+' · '+new Date(g.time).toLocaleString('pt-BR')
+ el.append(document.createElement('br'))
+ for(const x of g.nums){const ball=document.createElement('i');ball.textContent=String(x).padStart(2,'0');if(r?.a.includes(x))ball.style.color='#62efca';el.append(ball)}
+ $('log').append(el)
+ }
+ if(!games.length)$('log').textContent='Nenhum jogo salvo.'
+}
+function load(raw){
+ try{
+ const next=parse(raw)
+ if(draws.some((r,i)=>JSON.stringify(r)!==JSON.stringify(next[i])))throw Error('Histórico reduzido ou divergente.')
+ draws=next
+ $('info').textContent=draws.length+' concursos · Último em '+draws.at(-1).d.split('-').reverse().join('/')+' · Alvo de teste '+(draws.length+1)
+ const counts=Array(26).fill(0)
+ draws.forEach(r=>r.a.forEach(x=>counts[x]++))
+ $('chart').innerHTML=counts.slice(1).map((c,i)=>'<aside><b>'+String(i+1).padStart(2,'0')+'</b> '+(100*c/draws.length).toFixed(1)+'%</aside>').join('')
+ $('go').disabled=false;$('msg').textContent='Fonte local. Atualidade não verificada online. '+draws.flatMap((r,i)=>r.d===draws[i-1]?.d?['Confira a data repetida nos concursos '+i+' e '+(i+1)]:[]).join(' ');render()
+ }catch(e){$('msg').textContent=e.message+' Importação recusada.';$('go').disabled=true}
+}
+$('file').onchange=async e=>{if(e.target.files.length)load(await e.target.files[0].text())}
+$('go').onclick=()=>{
+ const target=draws.length+1
+ let nums
+ do{
+ const set=new Set()
+ while(set.size<15){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<250)set.add(x%25+1)}
+ nums=[...set].sort((a,b)=>a-b)
+ }while(games.some(g=>g.target===target&&String(g.nums)===String(nums)))
+ games.unshift({target,nums,time:new Date().toISOString(),cutoff:draws.at(-1).d,method:'uniform'})
+ try{localStorage.setItem(key,JSON.stringify(games))}catch{$('msg').textContent='Sem persistência. Exporte agora.'}
+ render()
+}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({games,history:draws},null,2)],{type:'application/json'}))
+ link.download='NexLoteria.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+render();if(embedded)load(embedded)
+</script></html>
