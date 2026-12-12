@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>NexLoteria AI • Mega da Virada</title>
+<style>
+*{box-sizing:border-box}body{background:#081322;color:#ebf5ff;font:16px/1.55 system-ui;margin:5vh auto;padding:0 18px;max-width:870px}header,b{color:#62efca}header{letter-spacing:3px;font-weight:bold}section{background:#102238;border:1px solid #28405c;padding:clamp(14px,3vw,28px);border-radius:20px;margin:18px 0}h1,h2{margin:8px 0}p,small{color:#bacce0}button,label{display:inline-block;padding:12px 18px;border:0;background:#62efca;color:#081322;border-radius:10px;font:bold 15px system-ui;cursor:pointer;margin:5px 4px 5px 0}label,#save{background:#d3e6ff}i{display:inline-grid;place-items:center;background:#214664;border-radius:50%;width:38px;height:38px;margin:3px;font:600 16px system-ui}article{border-top:1px solid #34506e;padding:14px 0}#chart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}aside{padding:6px;background:#193653;border-radius:6px;font-size:14px}#msg{color:#ffce85}@media(max-width:560px){#chart{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header>NEXORA / NEXLOTERIA AI</header>
+<h1>Mega da Virada 2026</h1>
+<b>CONCURSO 3100 • 01/01/2027</b>
+<p>Apostas até 31/12/2026 às 22h de Brasília. Confirme o horário no canal de atendimento. <a style="color:#62efca" href="https://www.caixa.gov.br/Downloads/caixa-loterias/Cronograma_12_Dezembro_2026.pdf">Cronograma da Caixa</a></p>
+<section><h2>Meus jogos</h2>
+<p>Seis dezenas aleatórias de 01 a 60. Chance de sena por jogo simples de 1 em 50.063.860. Sem previsão ou análise histórica. Gerar aqui não registra aposta na Caixa.</p>
+<button id="go">Gerar um jogo</button><button id="save">Exportar CSV</button><button id="print">Imprimir</button>
+<p id="total"></p><div id="log"></div><p id="msg" role="status"></p>
+<small>Salvo neste navegador quando disponível. Exporte o CSV para guardar uma cópia. Valor de referência de R$ 6 por jogo. Somente para maiores de 18 anos.</small></section>
+<section><h2>Conferir resultado</h2><p>Após o sorteio, digite as seis dezenas publicadas pela <a style="color:#62efca" href="https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx">Caixa</a>. A conferência é local.</p>
+<input id="result" aria-label="Seis dezenas sorteadas" placeholder="00 00 00 00 00 00" style="font:18px system-ui;padding:12px;border-radius:10px;width:210px">
+<button id="check">Conferir</button><div id="status" role="status"></div></section>
+<style>@media print{body,section,i,b,header{color:black;background:white}button,section:last-of-type{display:none}article{break-inside:avoid}}</style>
+<script>
+const $=id=>document.getElementById(id),key='nex.mega.3100.v1'
+const valid=a=>Array.isArray(a)&&a.length===6&&new Set(a).size===6&&a.every(x=>Number.isInteger(x)&&x>=1&&x<=60)
+const fmt=x=>String(x).padStart(2,'0')
+let games=[],result=[]
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'[]')
+ if(!Array.isArray(data)||!data.every(valid))throw Error()
+ games=data
+}catch{$('msg').textContent='Não foi possível recuperar os jogos. Exporte uma cópia.'}
+function draw(){
+ const a=new Set()
+ while(a.size<6){
+  const n=crypto.getRandomValues(new Uint8Array(1))[0]
+  if(n<240)a.add(n%60+1)
+ }
+ return [...a].sort((x,y)=>x-y)
+}
+function score(a,r){return a.filter(x=>r.includes(x)).length}
+function render(){
+ $('log').replaceChildren()
+ $('total').textContent=games.length+' jogo(s) • Valor equivalente '+(games.length*6).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+ $('save').disabled=!games.length
+ games.forEach((a,i)=>{
+  const row=document.createElement('article')
+  row.textContent='Jogo '+fmt(i+1)+'  '
+  for(const n of a){
+   const ball=document.createElement('i')
+   ball.textContent=fmt(n)
+   if(result.includes(n))ball.style.background='#087659'
+   row.append(ball)
+  }
+  if(result.length)row.append(' '+score(a,result)+' acerto(s)')
+  $('log').append(row)
+ })
+}
+$('go').onclick=()=>{
+ let a
+ do{a=draw()}while(games.some(g=>String(g)===String(a)))
+ games.push(a)
+ try{localStorage.setItem(key,JSON.stringify(games))}catch{$('msg').textContent='Sem armazenamento local. Exporte o CSV.'}
+ render()
+}
+$('result').oninput=()=>{result=[];$('status').textContent='';render()}
+$('check').onclick=()=>{
+ const parts=$('result').value.trim().split(/[ ,;-]+/)
+ const a=parts.map(Number)
+ result=parts.every(x=>/^\d{1,2}$/.test(x))&&valid(a)?a:[]
+ $('status').textContent=result.length?'Resultado informado manualmente. Veja os acertos acima.':'Informe seis dezenas diferentes de 01 a 60.'
+ render()
+}
+function csv(){return ['Concurso;Jogo;D1;D2;D3;D4;D5;D6',...games.map((a,i)=>[3100,i+1,...a.map(fmt)].join(';'))].join('\r\n')}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}))
+ link.download='Mega-3100.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+$('print').onclick=()=>window.print()
+render()
+</script></html>
