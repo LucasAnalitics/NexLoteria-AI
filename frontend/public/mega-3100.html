@@ -6,8 +6,14 @@
 <h1>Mega da Virada 2026</h1>
 <b>CONCURSO 3100 • 01/01/2027</b>
 <p>Apostas até 31/12/2026 às 22h de Brasília. Confirme o horário no canal de atendimento. <a style="color:#62efca" href="https://www.caixa.gov.br/Downloads/caixa-loterias/Cronograma_12_Dezembro_2026.pdf">Cronograma da Caixa</a></p>
+<section><h2>Histórico da Mega-Sena</h2>
+<p>Escolha um XLSX ou CSV da Caixa. A primeira aba deve começar com Concurso, Data do Sorteio e Bola1 a Bola6. Importe a base completa ou concursos consecutivos. Os dados ficam no dispositivo.</p>
+<label>Importar planilha<input id="importFile" type="file" accept=".xlsx,.csv" hidden></label>
+<button id="backup">Exportar histórico</button>
+<p id="notice" role="status"></p><b id="summary">Nenhum resultado importado</b>
+<details><summary>Ocorrências por dezena</summary><p>Contagem na base importada. A frequência não altera a chance no próximo sorteio.</p><div id="chart"></div></details></section>
 <section><h2>Meus jogos</h2>
-<p>Seis dezenas aleatórias de 01 a 60. Chance de sena por jogo simples de 1 em 50.063.860. Sem previsão ou análise histórica. Gerar aqui não registra aposta na Caixa.</p>
+<p>Seis dezenas aleatórias de 01 a 60. Chance de sena por jogo simples de 1 em 50.063.860. A geração é independente do histórico. Gerar aqui não registra aposta na Caixa.</p>
 <button id="go">Gerar um jogo</button><button id="save">Exportar CSV</button><button id="print">Imprimir</button>
 <p id="total"></p><div id="log"></div><p id="msg" role="status"></p>
 <small>Salvo neste navegador quando disponível. Exporte o CSV para guardar uma cópia. Valor de referência de R$ 6 por jogo. Somente para maiores de 18 anos.</small></section>
@@ -74,4 +80,119 @@ $('save').onclick=()=>{
 }
 $('print').onclick=()=>window.print()
 render()
+const dbKey='nex.mega.historico.1'
+let historyRows=[]
+function dateOf(v){
+ const s=String(v).trim()
+ let iso=s.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')
+ if(/^\d{5}$/.test(s))iso=new Date((Number(s)-25569)*86400000).toISOString().slice(0,10)
+ if(!/^\d{4}-\d\d-\d\d$/.test(iso)||!Number.isFinite(Date.parse(iso))||new Date(iso).toISOString().slice(0,10)!==iso||iso<'1996-03-11'||iso>new Date().toISOString().slice(0,10))throw Error('Data inválida ou futura')
+ return iso
+}
+function mergeRows(rows,base){
+ const index=new Map(base.map(r=>[r[0],r]))
+ const seen=new Set()
+ for(const row of rows){
+  const n=Number(row[0]),a=row.slice(2,8).map(Number).sort((x,y)=>x-y)
+  if(!Number.isSafeInteger(n)||n<1||seen.has(n)||!valid(a))throw Error('Concurso inválido ou repetido. Confira a linha de dados '+(seen.size+1))
+  seen.add(n)
+  const entry=[n,dateOf(row[1]),...a]
+  if(index.has(n)&&String(index.get(n))!==String(entry))throw Error('Conflito no concurso '+n)
+  index.set(n,entry)
+ }
+ const out=[...index.values()].sort((a,b)=>a[0]-b[0])
+ if(!out.length)throw Error('Arquivo sem resultados')
+ for(let i=1;i<out.length;i++)if(out[i][0]!==out[i-1][0]+1||out[i][1]<out[i-1][1])throw Error('Lacuna ou data fora de ordem após '+out[i-1][0])
+ return out
+}
+function table(rows){
+ const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'')
+ const i=rows.findIndex(r=>norm(r[0])==='concurso'&&norm(r[1]).startsWith('data'))
+ if(i<0||![1,2,3,4,5,6].every(n=>['bola'+n,'dezena'+n,'d'+n].includes(norm(rows[i][n+1])))||/^(bola|dezena|d)7$/.test(norm(rows[i][8])))throw Error('Confira o cabeçalho e a modalidade')
+ return rows.slice(i+1).filter(r=>r.some(x=>String(x).trim()))
+}
+function readCSV(raw){
+ const lines=raw.trim().split(/\r?\n/)
+ const sep=lines.find(l=>/concurso/i.test(l))?.includes(';')?';':','
+ return table(lines.map(l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,''))))
+}
+async function excel(buffer){
+ const view=new DataView(buffer),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true)
+ let end=buffer.byteLength-22
+ while(end>=0&&u32(end)!==0x06054b50)end--
+ if(end<0)throw Error('XLSX inválido')
+ const decoder=new TextDecoder(),xml={}
+ let p=u32(end+16)
+ for(let j=0;j<u16(end+10);j++){
+  if(u32(p)!==0x02014b50)throw Error('ZIP inválido')
+  const name=decoder.decode(buffer.slice(p+46,p+46+u16(p+28)))
+  if(['xl/sharedStrings.xml','xl/worksheets/sheet1.xml'].includes(name)){
+   const off=u32(p+42),start=off+30+u16(off+26)+u16(off+28)
+   let stream=new Blob([buffer.slice(start,start+u32(p+20))]).stream()
+   if(u16(p+10)===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+   else if(u16(p+10)!==0)throw Error('Compressão não suportada')
+   const reader=stream.getReader()
+   let size=0,body=''
+   while(true){
+    const {value,done}=await reader.read()
+    if(done)break
+    if((size+=value.length)>32000000){await reader.cancel();throw Error('Planilha muito grande')}
+    body+=decoder.decode(value,{stream:true})
+   }
+   xml[name]=body+decoder.decode()
+  }
+  p+=46+u16(p+28)+u16(p+30)+u16(p+32)
+ }
+ const plain=s=>s.replace(/<[^>]+>/g,'').trim()
+ const strings=Array.from((xml['xl/sharedStrings.xml']||'').matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g),m=>plain(m[1]))
+ const rows=[]
+ for(const row of (xml['xl/worksheets/sheet1.xml']||'').matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+  const cells=Array(9).fill('')
+  for(const c of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+   const col=c[1].match(/\br="([A-I])\d+"/)?.[1]
+   if(!col||!c[2])continue
+   const value=plain(c[2])
+   cells[col.charCodeAt(0)-65]=/\bt="s"/.test(c[1])?strings[Number(value)]:value
+  }
+  rows.push(cells)
+ }
+ return table(rows)
+}
+function describe(){
+ $('backup').disabled=!historyRows.length
+ if(!historyRows.length)return
+ const last=historyRows.at(-1)
+ $('summary').textContent=historyRows.length+' concursos • '+historyRows[0][0]+' a '+last[0]+' • Última data '+last[1]
+ const counts=Array(61).fill(0)
+ for(const row of historyRows)for(const x of row.slice(2))counts[x]++
+ $('chart').innerHTML=counts.slice(1).map((c,i)=>'<aside><b>'+fmt(i+1)+'</b> '+c+'</aside>').join('')
+ const special=historyRows.find(r=>r[0]===3100)
+ if(special){$('result').value=special.slice(2).join(' ');$('check').onclick()}
+}
+try{
+ const saved=localStorage.getItem(dbKey)
+ if(saved)historyRows=mergeRows(JSON.parse(saved),[])
+ describe()
+}catch{$('notice').textContent='Falha ao ler a base local. Guarde uma cópia antes de continuar.'}
+$('importFile').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.disabled=true
+ try{
+  if(f.size>15000000)throw Error('Limite de 15 MB')
+  const rows=/\.xlsx$/i.test(f.name)?await excel(await f.arrayBuffer()):readCSV(await f.text())
+  const next=mergeRows(rows,historyRows),added=next.length-historyRows.length
+  let saved=true
+  try{localStorage.setItem(dbKey,JSON.stringify(next))}catch{saved=false}
+  historyRows=next
+  describe()
+  $('notice').textContent=added+' novos concursos. '+(saved?'Base salva neste navegador.':'Apenas em memória. Exporte a base agora.')
+ }catch(err){$('notice').textContent='Importação recusada. '+err.message}
+ finally{e.target.disabled=false;e.target.value=''}
+}
+$('backup').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([['Concurso;Data;Bola1;Bola2;Bola3;Bola4;Bola5;Bola6',...historyRows.map(r=>r.join(';'))].join('\r\n')],{type:'text/csv'}))
+ link.download='Historico-Mega.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
 </script></html>
