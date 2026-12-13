@@ -1,0 +1,174 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NexLoteria • Lotofácil</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:860px;background:#101026;color:#f4f4ff;font:16px/1.55 system-ui;padding:5vw 16px}section{background:#1d1e39;padding:22px;border-radius:20px;margin:15px 0;border:1px solid #393958}h1,h2,p{margin:6px 0 12px}h1{font-size:36px}h2{font-size:21px}b,small{color:#76e4ce}small{letter-spacing:2px}p{color:#c3c5de}button,label{display:inline-block;font:600 15px system-ui;background:#76e4ce;color:#101026;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;margin:4px 4px 4px 0}label,#save{background:#d0c4ff}i{display:inline-block;font:600 16px/36px system-ui;text-align:center;width:36px;border-radius:50%;background:#45397a;margin:3px}i.hit{background:#76e4ce;color:#111}article{border-top:1px solid #464765;padding:12px 0}#msg{color:#ffd594;overflow-wrap:anywhere}summary{cursor:pointer}input{max-width:100%}
+</style>
+<small>NEXORA  /  NEXLOTERIA.AI</small><h1>Lotofácil</h1>
+<section><small>01 • BASE LOCAL</small><h2 id=status></h2>
+<p>Importe o histórico completo ou os concursos seguintes. Use a primeira aba com Concurso, Data do Sorteio e Bola1 até Bola15. Também aceita CSV canônico.</p>
+<label>Importar CSV ou XLSX<input hidden type=file id=file accept=".csv,.xlsx"></label>
+<button id=save>Exportar histórico CSV</button><div role=status id=msg></div></section>
+<section><small>02 • LABORATÓRIO</small><h2>Frequência nos últimos 100 sorteios</h2>
+<p>O modelo seleciona as 15 dezenas mais frequentes. Em empate, prioriza a menor dezena. Cada teste usa só resultados anteriores ao concurso avaliado.</p>
+<div id=stats></div><details><summary>Ver frequências e acertos por faixa</summary><p id=detail></p></details></section>
+<section><small>03 • SIMULAÇÃO</small><h2 id=target></h2><p>Confira se a base está atualizada. O aplicativo não consulta a Caixa. Toda combinação de 15 dezenas tem a mesma chance em um sorteio justo.</p>
+<button id=generate>Gerar e registrar jogo</button><button id=exportar>Baixar jogos CSV</button>
+<p>Ao importar o resultado, os acertos aparecem abaixo. Os registros ficam neste navegador e podem ser perdidos ao mover o arquivo ou limpar os dados.</p><div id=games></div></section>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), key='nex.lotofacil.local.v1'
+const seed=[] // Histórico opcional da edição pessoal
+function dateOf(v){
+ const s=String(v).trim()
+ let iso=s.replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,'$3-$2-$1')
+ if(/^\d{5}$/.test(s))iso=new Date((Number(s)-25569)*86400000).toISOString().slice(0,10)
+ if(!/^\d{4}-\d\d-\d\d$/.test(iso)||!Number.isFinite(Date.parse(iso))||new Date(iso).toISOString().slice(0,10)!==iso||iso<'1996-03-11'||iso>new Date().toISOString().slice(0,10))throw Error('Data inválida ou futura')
+ return iso
+}
+async function excel(buffer){
+ const view=new DataView(buffer),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true)
+ let end=buffer.byteLength-22
+ while(end>=0&&u32(end)!==0x06054b50)end--
+ if(end<0)throw Error('XLSX inválido')
+ const decoder=new TextDecoder(),xml={}
+ let p=u32(end+16)
+ for(let j=0;j<u16(end+10);j++){
+  if(u32(p)!==0x02014b50)throw Error('ZIP inválido')
+  const name=decoder.decode(buffer.slice(p+46,p+46+u16(p+28)))
+  if(['xl/sharedStrings.xml','xl/worksheets/sheet1.xml'].includes(name)){
+   const off=u32(p+42),start=off+30+u16(off+26)+u16(off+28)
+   let stream=new Blob([buffer.slice(start,start+u32(p+20))]).stream()
+   if(u16(p+10)===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+   else if(u16(p+10)!==0)throw Error('Compressão não suportada')
+   const reader=stream.getReader()
+   let size=0,body=''
+   while(true){
+    const {value,done}=await reader.read()
+    if(done)break
+    if((size+=value.length)>32000000){await reader.cancel();throw Error('Planilha muito grande')}
+    body+=decoder.decode(value,{stream:true})
+   }
+   xml[name]=body+decoder.decode()
+  }
+  p+=46+u16(p+28)+u16(p+30)+u16(p+32)
+ }
+ const plain=s=>s.replace(/<[^>]+>/g,'').trim()
+ const strings=Array.from((xml['xl/sharedStrings.xml']||'').matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g),m=>plain(m[1]))
+ const rows=[]
+ for(const row of (xml['xl/worksheets/sheet1.xml']||'').matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+  const cells=Array(17).fill('')
+  for(const c of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+   const col=c[1].match(/\br="([A-Q])\d+"/)?.[1]
+   if(!col||!c[2])continue
+   const value=plain(c[2])
+   cells[col.charCodeAt(0)-65]=/\bt="s"/.test(c[1])?strings[Number(value)]:value
+  }
+  rows.push(cells)
+ }
+ return table(rows)
+}
+function table(rows){
+ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'')
+ const i=rows.findIndex(r=>norm(r[0])==='concurso'&&norm(r[1]).startsWith('data'))
+ if(i<0||!Array.from({length:15},(_,k)=>new RegExp('^(bola|dezena|d)?0?'+(k+1)+'$').test(norm(rows[i][k+2]))).every(Boolean))throw Error('Confira as colunas de Concurso, Data e Bola1 a Bola15.')
+ return rows.slice(i+1).filter(r=>r.some(Boolean)).map(r=>r.slice(0,17))
+}
+function csv(raw){
+ const lines=raw.trim().split(/\r?\n/).filter(l=>l.trim())
+ const sep=lines.find(l=>/concurso/i.test(l))?.includes(';')?';':','
+ const rows=lines.map(l=>l.split(sep).map(c=>c.trim().replace(/^"|"$/g,'')))
+ if(rows[0]?.join(',').toLowerCase()!=='modalidade,concurso,data,dezenas')return table(rows)
+ return rows.slice(1).map(([m,n,d,a,...extra])=>{
+  if(m!=='lotofacil'||extra.length||!a)throw Error('Linha canônica inválida')
+  return [n,d,...a.split(/\s+/)]
+ })
+}
+function merge(base,rows){
+ if(!rows.length)throw Error('Arquivo vazio')
+ const index=new Map(base.map(r=>[r[0],r])),seen=new Set()
+ for(const [id,date,...balls] of rows){
+  const n=Number(id),a=balls.map(Number).sort((a,b)=>a-b)
+  if(!Number.isSafeInteger(n)||n<1||seen.has(n)||a.length!==15||new Set(a).size!==15||a.some(x=>!Number.isInteger(x)||x<1||x>25))throw Error('Concurso repetido ou inválido • '+id)
+  seen.add(n)
+  const row=[n,dateOf(date),...a]
+  if(index.has(n)&&String(index.get(n))!==String(row))throw Error('Conflito no concurso '+n)
+  index.set(n,row)
+ }
+ const out=[...index.values()].sort((a,b)=>a[0]-b[0])
+ out.forEach(([n,d],i)=>{if(n!==i+1||(i&&d<out[i-1][1]))throw Error('Confira a sequência e data do concurso '+(i+1))})
+ return out
+}
+let rows=[],games=[]
+function model(end){
+ const counts=Array(26).fill(0)
+ for(const row of rows.slice(end-100,end))for(const n of row.slice(2))counts[n]++
+ const numbers=Array.from({length:25},(_,i)=>i+1).sort((a,b)=>counts[b]-counts[a]||a-b).slice(0,15).sort((a,b)=>a-b)
+ return {numbers,counts}
+}
+const hits=(a,b)=>a.filter(n=>b.includes(n)).length
+const fmt=n=>String(n).padStart(2,'0')
+function render(){
+ const size=rows.length,last=rows.at(-1),target=size+1
+ const same=rows.filter((r,i)=>i&&r[1]===rows[i-1][1]);
+ $('status').textContent=size?size+' concursos • até '+last[1].split('-').reverse().join('/'):'Importe a base desde o concurso 1'
+ if(same.length)$('status').textContent+=' • Confira datas iguais nos concursos '+same.map(r=>(r[0]-1)+' e '+r[0]).join(', ')
+ $('target').textContent='Concurso '+target+' • seguinte ao histórico'
+ $('generate').disabled=size<100||games.some(g=>g.id===target)
+ $('stats').textContent='São necessários 100 resultados para gerar e 101 para testar.'
+ $('detail').textContent=''
+ if(size>=100){
+  const dist=Array(16).fill(0),total=Math.min(50,size-100)
+  let sum=0
+  for(let i=size-total;i<size;i++){
+   const k=hits(model(i).numbers,rows[i].slice(2))
+   dist[k]++;sum+=k
+  }
+  if(total)$('stats').textContent='Últimos '+total+' testes • média de '+(sum/total).toFixed(2).replace('.',',')+' acertos por jogo. Média teórica aleatória de 9. Sem vantagem comprovada.'
+  $('detail').textContent=model(size).counts.slice(1).map((v,i)=>fmt(i+1)+' → '+v+'%').join(' · ')+' | '+dist.map((v,i)=>v?i+' acertos em '+v+' teste(s)':'').filter(Boolean).join(' · ')
+ }
+ $('games').replaceChildren()
+ for(const {id,a} of games){
+  const result=rows[id-1]?.slice(2),el=document.createElement('article')
+  el.textContent='Concurso '+id+' • '+(result?hits(a,result)+' acertos':'aguardando resultado')
+  el.append(document.createElement('br'))
+  for(const n of a){
+   const ball=document.createElement('i')
+   ball.textContent=fmt(n)
+   if(result?.includes(n))ball.className='hit'
+   el.append(ball)
+  }
+  $('games').append(el)
+ }
+}
+function commit(next,list){
+ try{localStorage.setItem(key,JSON.stringify({rows:next,games:list}))}
+ catch{$('msg').textContent='Sem armazenamento local. Exporte antes de fechar.'}
+ rows=next;games=list;render()
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ try{
+  if(f.size>16000000)throw Error('Arquivo maior que 16 MB')
+  const incoming=/\.xlsx$/i.test(f.name)?await excel(await f.arrayBuffer()):csv(await f.text())
+  const next=merge(rows,incoming)
+  $('msg').textContent=(next.length-rows.length)+' concursos adicionados.'
+  commit(next,games)
+ }catch(err){$('msg').textContent=err.message}
+}
+$('generate').onclick=()=>{
+ if(rows.length>=100&&!games.some(g=>g.id===rows.length+1))commit(rows,[{id:rows.length+1,a:model(rows.length).numbers},...games])
+}
+function download(name,lines){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}))
+ a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('save').onclick=()=>download('Lotofacil',['modalidade,concurso,data,dezenas',...rows.map(([id,d,...a])=>['lotofacil',id,d,a.join(' ')].join(','))])
+$('exportar').onclick=()=>download('Jogos',['Concurso;Dezenas;Acertos',...games.map(({id,a})=>[id,a.map(fmt).join(' '),rows[id-1]?hits(a,rows[id-1].slice(2)):''].join(';'))])
+try{
+ const stored=JSON.parse(localStorage.getItem(key)||'null')
+ if(stored){rows=merge([],stored.rows);games=stored.games}
+}catch{$('msg').textContent='Não foi possível recuperar os dados locais.'}
+if(seed.length)rows=merge(rows,seed)
+render()
+</script></html>
