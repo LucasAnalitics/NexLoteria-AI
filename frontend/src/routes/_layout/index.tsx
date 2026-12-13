@@ -298,7 +298,7 @@ function Dashboard() {
 }
 
 
-type Trial = { last: number; games: number[][]; frequency: number[]; uniform: number[] }
+type Trial = { owner: string; draws: Record<string, number[]>; last: number; games: number[][]; frequency: number[]; uniform: number[] }
 
 function LotofacilTrial() {
   const [report, setReport] = useState<Trial | null>(null)
@@ -347,6 +347,92 @@ function LotofacilTrial() {
         </tr>)}</tbody>
       </table>
       <p>Comparação retrospectiva com uma amostra aleatória. Diferenças observadas não comprovam vantagem futura. Nenhuma aposta foi registrada.</p>
+      {report.owner && report.draws && <TrialLedger key={report.owner} report={report} />}
     </div>}
   </article>
+}
+
+type Entry = { target: number; games: number[][]; cost: string; prize: string; hits?: number[] }
+
+function cents(value: string) {
+  if (!/^\d{1,8}([.,]\d{1,2})?$/.test(value)) return null
+  return Math.round(Number(value.replace(",", ".")) * 100)
+}
+
+function reconcile(entries: Entry[], draws: Trial["draws"]) {
+  return entries.map(entry => {
+    const numbers = draws[entry.target]
+    if (!numbers) return entry
+    const hits = entry.games.map(game => game.filter(n => numbers.includes(n)).length)
+    // A corrected result requires a fresh prize confirmation.
+    const prize = entry.hits?.join() === hits.join() ? entry.prize : ""
+    return { ...entry, hits, prize }
+  })
+}
+
+function balance(entries: Entry[]) {
+  let total = 0
+  let paid = 0
+  let received = 0
+  for (const entry of entries) {
+    const cost = cents(entry.cost)
+    const prize = cents(entry.prize)
+    if (!entry.hits || cost === null || prize === null) continue
+    total++
+    paid += cost
+    received += prize
+  }
+  return { total, paid, received }
+}
+
+function TrialLedger({ report }: { report: Trial }) {
+  const storageKey = "nex-lf-v1-" + report.owner
+  const [entries, setEntries] = useState<Entry[]>([])
+  const [status, setStatus] = useState("loading")
+  useEffect(() => {
+    try {
+      const saved: Entry[] = JSON.parse(localStorage.getItem(storageKey) ?? "[]")
+      const next = reconcile(saved, report.draws)
+      if (JSON.stringify(next) !== JSON.stringify(saved)) localStorage.setItem(storageKey, JSON.stringify(next))
+      setEntries(next)
+      setStatus("ready")
+    } catch {
+      setStatus("failed")
+    }
+  }, [report, storageKey])
+  function save(next: Entry[]) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      setEntries(next)
+    } catch {
+      setStatus("failed")
+    }
+  }
+  if (status === "failed") return <p role="alert">Falha no armazenamento local. Alterações podem não ter sido salvas.</p>
+  if (status !== "ready") return <p>Carregando registros…</p>
+  const target = report.last + 1
+  const exists = entries.some(e => e.target === target)
+  const { total, paid, received } = balance(entries)
+  const brl = (amount: number) => (amount / 100).toLocaleString("pt-BR", {style:"currency", currency:"BRL"})
+  return <section className="space-y-3 border-t pt-4">
+    <h4 className="font-semibold">Acompanhamento local · {entries.length}/50 concursos</h4>
+    <p>Salve os quatro jogos antes do sorteio. Após importar os resultados, execute a análise de novo para conferir os últimos 100 concursos. Os registros ficam somente neste navegador e podem ser perdidos ao limpar os dados.</p>
+    <button type="button" className="rounded-lg border px-3 py-2 disabled:opacity-60" disabled={exists || entries.length >= 50}
+      onClick={() => save([...entries, {target, games:report.games, cost:"", prize:""}])}>
+      {exists ? "Concurso já salvo" : entries.length >= 50 ? "Série completa" : "Salvar simulação " + target}
+    </button>
+    <p>Informe os valores totais dos quatro jogos em reais. Use 0 para prêmio zero. O saldo inclui apenas concursos conferidos com ambos os valores preenchidos.</p>
+    <p className="font-medium">{total} com valores · Custo {brl(paid)} · Prêmios {brl(received)} · Saldo {brl(received-paid)}</p>
+    {entries.map(entry => <details key={entry.target} className="rounded-lg border p-3">
+      <summary>Concurso {entry.target} · {entry.hits ? "Acertos por jogo — " + entry.hits.join(" / ") : "Sem resultado disponível"}</summary>
+      {entry.games.map(game => <p className="font-mono" key={game.join()}>{game.join(" ")}</p>)}
+      {(["cost","prize"] as const).map(field => <label key={field} className="mt-2 block">
+        {field === "cost" ? "Custo total" : "Prêmio total"}
+        <input className="ml-2 w-32 rounded border bg-background p-1" inputMode="decimal" maxLength={11}
+          disabled={field === "prize" && !entry.hits} value={entry[field]}
+          onChange={e => save(entries.map(row => row.target === entry.target ? {...row, [field]:e.target.value} : row))} />
+        {entry[field] && cents(entry[field]) === null && " Valor inválido"}
+      </label>)}
+    </details>)}
+  </section>
 }
