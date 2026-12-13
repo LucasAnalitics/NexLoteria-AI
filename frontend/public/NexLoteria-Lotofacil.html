@@ -1,20 +1,41 @@
-<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NexLoteria • Lotofácil</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NexLoteria.AI • Digital Rain 1.6</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:860px;background:#101026;color:#f4f4ff;font:16px/1.55 system-ui;padding:5vw 16px}section{background:#1d1e39;padding:22px;border-radius:20px;margin:15px 0;border:1px solid #393958}h1,h2,p{margin:6px 0 12px}h1{font-size:36px}h2{font-size:21px}b,small{color:#76e4ce}small{letter-spacing:2px}p{color:#c3c5de}button,label{display:inline-block;font:600 15px system-ui;background:#76e4ce;color:#101026;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;margin:4px 4px 4px 0}label,#save{background:#d0c4ff}i{display:inline-block;font:600 16px/36px system-ui;text-align:center;width:36px;border-radius:50%;background:#45397a;margin:3px}i.hit{background:#76e4ce;color:#111}article{border-top:1px solid #464765;padding:12px 0}#msg{color:#ffd594;overflow-wrap:anywhere}summary{cursor:pointer}input{max-width:100%}
-input:not([hidden]){padding:10px;background:#101026;color:white;border:1px solid #797898;border-radius:8px;font:16px system-ui;margin:5px 0 12px;color-scheme:dark}#balls{width:100%}#msg{margin-top:14px}#last{display:block;margin-bottom:14px}button:disabled{opacity:.65}progress{width:100%;accent-color:#76e4ce;height:15px}hr{border:0;border-top:1px solid #464765;margin:20px 0}details{margin-top:14px}#notice{color:#ffd594}</style>
-<small>NEXORA  /  NEXLOTERIA.AI  •  LOCAL 1.4</small><h1>Lotofácil</h1>
-<section><small>01 • BASE LOCAL</small><h2 id=status></h2>
+*{box-sizing:border-box}body{margin:0;color:#effff5;background:#010604;font:15px/1.5 system-ui,sans-serif;--green:#68ffa3;--mute:#a5b9af}canvas,.veil{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}.veil{background:radial-gradient(ellipse at 48% 50%,#07251a55,transparent 78%),linear-gradient(90deg,transparent,#01090560 45%,transparent)}main{position:relative;width:min(1090px,92%);margin:auto;padding:26px 0 36px}header,.row,footer,.controls,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:0 0 22px;border-bottom:1px solid #77ffc539}.brand{display:flex;align-items:center;letter-spacing:-1px;font-size:23px;font-weight:720;text-shadow:0 2px 8px black}.brand svg{margin-right:12px;filter:drop-shadow(0 0 9px #20ff7660)}em{font-style:normal;color:var(--green)}small,.mono,footer{font:12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:1.3px}small{color:var(--green);text-transform:uppercase}.controls{gap:8px}button,select{color:#d9fce6;font:600 14px system-ui;cursor:pointer;border:1px solid #89fbb549;background:#071610ed;border-radius:12px;padding:11px 16px;transition:.2s}button:hover,select:hover,button:focus-visible{box-shadow:0 0 22px #44f79030;border-color:var(--green);color:white}button:active{transform:translateY(2px)}button:disabled{opacity:.6}h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-2px;text-shadow:0 2px 18px black;margin-top:8px}h2{font-weight:550;font-size:21px;letter-spacing:-.6px}p,footer{color:var(--mute)}.top{margin:40px 0 26px;align-items:end}.pill{border-radius:30px;background:#072017ed;padding:8px 15px;letter-spacing:.4px;border:1px solid #23543d}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #2bff85;margin-right:9px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.glass{background:linear-gradient(125deg,#10261feb,#04100ce0 70%);backdrop-filter:blur(3px);border:1px solid #82eeb536;border-radius:24px;padding:26px;box-shadow:inset 0 1px #ceffe815,0 16px 60px #0005;min-width:0}.hero{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:radial-gradient(ellipse at 50% 48%,#14553777,transparent 72%),#05120edb}.balls{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(9px,1.45vw,19px);width:min(100%,430px);margin:8px auto}.ball{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;color:#022516;font:750 clamp(19px,2.1vw,29px) system-ui;letter-spacing:-1px;background:radial-gradient(ellipse at 35% 18%,#eefff8 0,#abffd0 15%,#53f19b 44%,#0bad65 74%,#053b2a 100%);box-shadow:inset 0 1px 2px white,inset 0 -4px 8px #05483198,0 0 18px #2bfc873a,0 7px 10px #0007;animation:enter .48s both cubic-bezier(.15,.75,.31,1.25)}@keyframes enter{from{opacity:0;transform:translateY(-24px) scale(.75)}to{opacity:1;transform:none}}.primary{background:var(--green);color:#042713;font-size:16px;border-radius:14px;width:100%;padding:15px;box-shadow:0 0 22px #4dff9f19}.primary:hover{background:#b1ffca;color:#042713}.primary span{margin-right:10px}.meta{padding-top:16px;border-top:1px solid #c8ffdd22;display:flex;justify-content:space-around;text-align:center}.meta p{font-size:13px}.meta strong{display:block;color:#ecfff4;font-size:21px}.chart{height:142px;display:flex;gap:4px;align-items:end;margin:20px 0 6px;background:repeating-linear-gradient(to top,#c0ffda1f 0 1px,transparent 1px 25%)}.chart button{width:100%;min-width:0;flex:1;padding:0;border:none;border-radius:4px 4px 0 0;background:linear-gradient(#4a8c75,#12342a);transition:height .5s}.chart button.on{background:linear-gradient(#9effc5,#19cd71 35%,#095236);box-shadow:0 -2px 12px #56ff9625}.chart button:hover,.chart button:focus{background:#e4fff2}.axis{display:flex;justify-content:space-between;color:#9eb3a8;font-size:11px}.hint{margin-top:15px;font-size:13px;min-height:21px}.settings label{display:block;margin-top:16px;color:#d1e5d9;font-size:14px}.settings output{float:right;color:var(--green);font:14px monospace}input{width:100%;accent-color:#64ffa4;cursor:pointer;margin:9px 0 0;height:6px}footer{margin-top:20px;letter-spacing:0;text-shadow:0 1px 4px black;background:#010905be;padding:12px 16px;border-radius:14px}#view{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);opacity:.6}#view:hover{opacity:1}body.clean main{display:none}body:not(.clean) #view{display:none}.status{color:#c5e6d4;font-size:14px}select{padding:8px 9px}.hero h2{margin-top:6px}.sub{color:#a7c5b5;font-size:13px}.tag{font-size:11px;letter-spacing:1px;color:var(--green);background:#144f3399;border-radius:6px;padding:5px 9px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.top{margin:24px 0 20px}.glass{padding:20px}.ball{font-size:clamp(16px,5vw,27px)}header{padding-bottom:15px}.controls button{padding:9px 12px}.chart{gap:3px}.hero{gap:16px}main{padding-top:16px}.top .pill{font-size:11px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav a,.module label,footer a{display:inline-block;background:#0a1c14ed;color:#d4ffdf;border:1px solid #6dd79955;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:12px;font-size:14px;cursor:pointer}nav a:first-child,.module label,#apply{background:#68ffa3;color:#092416}nav a:hover,footer a:hover,.module label:hover{box-shadow:0 0 18px #51ff9944}
+.module{margin-top:18px;scroll-margin:14px}.module p,.module h2,.module button,.module label,.module details{margin:10px 5px 10px 0}.module h2{font-size:clamp(18px,2.4vw,24px)}.module input:not([hidden]){display:block;max-width:100%;padding:10px;border-radius:10px;color-scheme:dark;font:16px system-ui;background:#04150d;color:white;border:1px solid #488562;margin:6px 0 12px}.module br{display:none}#balls,progress{width:100%}progress{accent-color:var(--green)}hr,article{border:0;border-top:1px solid #6cffaa38;margin:16px 0;padding-top:16px}summary{cursor:pointer;color:#a0f6c2}b{display:block;color:#e4ffec;font-weight:500}#msg,#notice{color:#ffe499;overflow-wrap:anywhere}article i{display:inline-grid;place-items:center;background:#183d2e;width:35px;height:35px;border-radius:50%;font:600 15px system-ui;margin:4px}article i:first-of-type{clear:both}article br:first-of-type{display:block}article i.hit{color:#052915;background:var(--green)}#games{max-height:650px;overflow:auto}#bands{white-space:pre-wrap}body.clean main{visibility:hidden;display:block}body.clean{overflow:hidden}#view{z-index:2}#role{letter-spacing:.7px}#state{min-height:40px}#stats{color:var(--green)}.glass{overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:2px solid var(--green)}
+@media(max-width:550px){nav a{font-size:13px;padding:9px}.module button,.module label{width:100%;text-align:center}.module input{width:100%}}
+</style>
+<canvas id="rain" aria-hidden="true"></canvas><div class="veil"></div>
+<main id="inicio"><header><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><path d="M5 35V5L35 35V5" stroke="#68ffa3" stroke-width="7" stroke-linejoin="round"/><path d="M5 35L17 23M23 17L35 5" stroke="#c7ffe4" stroke-width="4"/></svg>NexLoteria<em>.AI</em></div>
+<div class="controls"><button id="pause">Ⅱ　Pausar chuva</button><button id="hide">⛶　Só o fundo</button></div></header>
+<div class="top"><div><small>Nexora Technologies　/　Local 1.6</small><h1>Lotofácil<em>.</em></h1></div><div class="mono pill"><span class="dot"></span><span id="baseInfo"></span></div></div>
+<nav><a href="#base">Atualizar resultados</a><a href="#jogos">Meus jogos</a><a href="#painel">Desempenho e backup</a><a href="#lab">Laboratório</a></nav>
+<div class="grid"><section class="glass hero"><div class="row"><div><small><span id="role"></span></small><h2 id="nextTitle"></h2></div><span class="tag">15 DEZENAS</span></div>
+<div id="digits" class="balls"></div>
+<div class="meta"><p><strong id="even"></strong>Pares</p><p><strong id="odd"></strong>Ímpares</p><p><strong id="sum"></strong>Soma</p></div>
+<div><button class="primary" id="run"><span>✦</span> Recalcular análise</button><p class="hint" aria-live="polite" id="state"></p></div></section>
+<section class="glass"><div class="row"><h2>Frequência por dezena</h2><select id="windowSize" aria-label="Quantidade de concursos"><option value="30">Últimos 30</option><option selected value="100">Últimos 100</option><option value="500">Últimos 500</option><option value="all">Todos</option></select></div>
+<div class="chart" id="chart"></div><div class="axis mono"><span>01</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span></div><p id="tip" class="hint">Toque em uma barra para ver o total de aparições.</p></section>
+<section class="glass settings"><div class="row"><h2>Chuva digital</h2><button id="reset">Restaurar</button></div>
+<label>Velocidade <output id="v"></output><input id="speed" type="range" min="20" max="240" step="10" value="100"></label>
+<label>Intensidade <output id="i"></output><input id="intensity" type="range" min="0" max="100" value="65"></label></section></div>
+<section class="glass module" id="base"><small>01 • BASE LOCAL</small><h2 id=status></h2>
 <p>Importe o histórico completo ou os concursos seguintes, sem pular números. O jogo para o próximo concurso será gerado automaticamente. Use a primeira aba com Concurso, Data do Sorteio e Bola1 até Bola15. Também aceita CSV canônico.</p>
 <label>Importar CSV ou XLSX<input hidden type=file id=file accept=".csv,.xlsx"></label>
 <button id=save>Exportar histórico CSV</button><hr><b id=last></b>
- <details id=manual open><summary>Informar resultado manualmente</summary>
+ <details id=manual><summary>Informar resultado manualmente</summary>
  <p id=expected></p>
  <span>Concurso oficial</span><br><input aria-label="Concurso oficial" type=number min=1 id=draw><br>
  Data do sorteio<br><input aria-label="Data do sorteio" type=date id=day><br>
  15 dezenas<input aria-label="15 dezenas" id=balls placeholder="Cole as dezenas do sorteio">
  <button id=apply>Conferir e gerar próximo jogo</button></details>
  <div role=status id=msg></div></section>
-<section><small>ACOMPANHAMENTO • 3853 A 3902</small>
+<section class="glass module" id="jogos"><small>02 • JOGOS</small><h2 id=target></h2><p>Confira se a base está atualizada. O aplicativo não consulta a Caixa. Toda combinação de 15 dezenas tem a mesma chance em um sorteio justo.</p>
+<button id=generate>Gerar e registrar jogo</button><button id=more>Gerar mais 3 variações</button><button id=exportar>Baixar jogos CSV</button>
+<p>Ao importar o resultado, os acertos aparecem abaixo. Os registros ficam neste navegador e podem ser perdidos ao mover o arquivo ou limpar os dados.</p><div id=games></div></section>
+<section class="glass module" id="painel"><small>03 • ACOMPANHAMENTO • 3853 A 3902</small>
 <h2 id=progressTitle></h2><progress id=progress max=50 value=0></progress>
 <p id=summary></p><b id=bands></b>
 <details><summary>Como contamos os acertos</summary><p>Um jogo principal por concurso, registrado antes da importação do resultado. Variações ficam fora da média. Sem jogo salvo, o concurso fica sem avaliação. O registro local não comprova o horário do sorteio.</p></details>
@@ -23,13 +44,13 @@ input:not([hidden]){padding:10px;background:#101026;color:white;border:1px solid
 <button id=backup>Salvar backup completo</button>
 <label>Restaurar backup<input hidden type=file id=restore accept=".json"></label>
 <div role=status id=notice></div></section>
-<section><small>02 • LABORATÓRIO</small><h2>Frequência nos últimos 100 sorteios</h2>
+<section class="glass module" id="lab"><small>04 • LABORATÓRIO</small><h2>Frequência nos últimos 100 sorteios</h2>
 <p>O modelo seleciona as 15 dezenas mais frequentes. Em empate, prioriza a menor dezena. Cada teste usa só resultados anteriores ao concurso avaliado.</p>
 <div id=stats></div><details><summary>Ver frequências e acertos por faixa</summary><p id=detail></p></details></section>
-<section><small>03 • SIMULAÇÃO</small><h2 id=target></h2><p>Confira se a base está atualizada. O aplicativo não consulta a Caixa. Toda combinação de 15 dezenas tem a mesma chance em um sorteio justo.</p>
-<button id=generate>Gerar e registrar jogo</button><button id=more>Gerar mais 3 variações</button><button id=exportar>Baixar jogos CSV</button>
-<p>Ao importar o resultado, os acertos aparecem abaixo. Os registros ficam neste navegador e podem ser perdidos ao mover o arquivo ou limpar os dados.</p><div id=games></div></section>
+<footer><span>Nexora Technologies · A frequência passada não prevê resultados.</span><a href="#inicio">↑ Início</a></footer></main>
+<button id="view">Voltar ao painel　·　Esc</button>
 <script>
+
 'use strict'
 const $=id=>document.getElementById(id), key='nex.lotofacil.local.v1'
 const seed=[] // Histórico opcional da edição pessoal
@@ -202,10 +223,11 @@ $('restore').onchange=async e=>{
   if(f.size>16000000)throw Error('Backup muito grande.')
   const [base,list]=validateBackup(await f.text())
   if(!confirm('Substituir jogos e valores locais pelos '+list.length+' jogos do backup? Salve uma cópia antes de continuar.'))return
-  commit(base,list);$('notice').textContent='Backup restaurado.'
+  $('windowSize').value='100';commit(base,list);$('notice').textContent='Backup restaurado.';$('msg').textContent='Base restaurada • '+base.length+' concursos.'
  }catch(err){$('notice').textContent=err.message}
 }
 function render(){
+ show()
  panel()
  const size=rows.length,last=rows.at(-1),target=size+1
  const same=rows.filter((r,i)=>i&&r[1]===rows[i-1][1]);
@@ -248,6 +270,7 @@ function render(){
 function commit(next,list){
  try{localStorage.setItem(key,JSON.stringify({rows:next,games:list}))}
  catch{$('msg').textContent+=' Sem armazenamento local. Exporte antes de fechar.'}
+ if(next.length!==rows.length||list!==games)$('windowSize').value='100'
  rows=next;games=list;render()
 }
 $('file').onchange=async e=>{
@@ -314,6 +337,99 @@ function download(name,lines,ext='csv'){
 }
 $('save').onclick=()=>download('Lotofacil',['modalidade,concurso,data,dezenas',...rows.map(([id,d,...a])=>['lotofacil',id,d,a.join(' ')].join(','))])
 $('exportar').onclick=()=>download('Jogos',['Concurso;Dezenas;Acertos',...games.map(({id,a})=>[id,a.map(fmt).join(' '),rows[id-1]?hits(a,rows[id-1].slice(2)):''].join(';'))])
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let pause=reduced,busy=false,streams=[],w,h,previous=0,frame=0
+const cv=$('rain'),ctx=cv.getContext('2d'),glyphs='0123456789ΣπλΔΩ∑√%±<>01NEXORA'
+const rand=n=>Math.floor(Math.random()*n)
+function resize(){
+ if(!ctx)return
+ w=innerWidth;h=innerHeight;let ratio=Math.min(devicePixelRatio||1,1.5)
+ cv.width=w*ratio;cv.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0)
+ streams=[]
+ for(let layer=0;layer<3;layer++){
+  let size=[10,14,18][layer]
+  for(let x=rand(20);x<w;x+=size*1.9+rand(14)){
+   let len=8+rand(24)
+   streams.push({size,x,y:rand(h+len*size),rate:(32+rand(65))*(layer+1)*.63,light:[.28,.58,1][layer],chars:Array.from({length:len},()=>Math.random()<.28?fmt(rand(25)+1):glyphs[rand(glyphs.length)])})
+  }
+ }
+ draw(0)
+}
+function draw(dt){
+ if(!ctx)return
+ ctx.clearRect(0,0,w,h)
+ const opacity=+$('intensity').value/100
+ if(!opacity)return
+ for(let s of streams){
+  let was=Math.floor(s.y/s.size)
+  s.y+=dt*s.rate*($('speed').value/100)*(busy?2.6:1)
+  if(s.y>h+s.size*s.chars.length)s.y=-rand(250)
+  if(was!==Math.floor(s.y/s.size)){s.chars.pop();s.chars.unshift(glyphs[rand(glyphs.length)])}
+  ctx.font=s.size+'px monospace'
+  for(let j=0;j<s.chars.length;j++){
+   let y=s.y-j*s.size;if(y<0||y>h+s.size)continue
+   ctx.globalAlpha=opacity*s.light*(1-j/s.chars.length)**1.6
+   ctx.fillStyle=j===0?'#c9ffdc':j<4?'#55ff83':'#00df5e'
+   if(!j){ctx.shadowBlur=9;ctx.shadowColor='#00ff65'}
+   ctx.fillText(s.chars[j],s.x,y);if(!j)ctx.shadowBlur=0
+  }
+ }
+ ctx.globalAlpha=1
+}
+function tick(t){if(pause||document.hidden)return;if(t-previous>=32){draw(Math.min(.08,(t-previous)/1000));previous=t}frame=requestAnimationFrame(tick)}
+function animate(){cancelAnimationFrame(frame);$('pause').textContent=pause?'▶　Retomar chuva':'Ⅱ　Pausar chuva';previous=performance.now();if(!pause&&!document.hidden)frame=requestAnimationFrame(tick)}
+function settings(){$('v').textContent=(+$('speed').value/100).toFixed(1).replace('.',',')+'×';$('i').textContent=$('intensity').value+'%';draw(0)}
+$('intensity').oninput=$('speed').oninput=settings
+$('reset').onclick=()=>{$('speed').value=100;$('intensity').value=65;settings()}
+$('pause').onclick=()=>{pause=!pause;animate()}
+$('hide').onclick=()=>{document.body.classList.add('clean');$('view').focus()}
+$('view').onclick=()=>{document.body.classList.remove('clean');$('hide').focus()}
+window.onkeydown=e=>{if(e.key==='Escape')$('view').click()}
+window.onresize=resize;document.addEventListener('visibilitychange',animate)
+function analyze(n){
+ const data=Array.from({length:25},(_,i)=>({num:i+1,count:0}))
+ for(const row of rows.slice(-n))for(const num of row.slice(2))data[num-1].count++
+ const pick=[...data].sort((a,b)=>b.count-a.count||a.num-b.num).slice(0,15).map(d=>d.num).sort((a,b)=>a-b)
+ return {data,pick}
+}
+function show(){
+ $('baseInfo').textContent='Base local · '+rows.length.toLocaleString('pt-BR')+' concursos'
+ const period=$('windowSize').value, n=period==='all'?rows.length:Math.min(rows.length,+period)
+ const main=games.find(g=>g.id===rows.length+1)
+ $('nextTitle').textContent=rows.length?'Concurso '+(rows.length+1).toLocaleString('pt-BR'):'Importe o histórico'
+ $('role').textContent=period==='100'&&main?'Jogo principal salvo':'Simulação • sem registro'
+ $('run').disabled=!n||busy
+ $('digits').replaceChildren();$('chart').replaceChildren()
+ if(!n){$('state').textContent='Use Atualizar resultados ou restaure seu backup.';return}
+ const {data,pick:sim}=analyze(n)
+ const pick=period==='100'&&main?main.a:sim
+ $('digits').replaceChildren();$('chart').replaceChildren()
+ pick.forEach((x,j)=>{let b=document.createElement('div');b.className='ball';b.style.animationDelay=j*40+'ms';b.textContent=fmt(x);$('digits').append(b)})
+ const even=pick.filter(v=>!(v%2)).length
+ $('even').textContent=even;$('odd').textContent=15-even;$('sum').textContent=pick.reduce((a,b)=>a+b,0)
+ for(let d of data){
+  const b=document.createElement('button'),label='Dezena '+fmt(d.num)+' · '+d.count+' em '+n+' sorteios · '+(100*d.count/n).toFixed(1).replace('.',',')+'%'
+  b.style.height=d.count*100/n+'%';b.className=pick.includes(d.num)?'on':'';b.setAttribute('aria-label',label)
+  b.onfocus=b.onmouseenter=b.onclick=()=>{$('tip').textContent=label};$('chart').append(b)
+ }
+ $('tip').textContent='Toque em uma barra para ver o total de aparições.'
+ $('state').textContent=period==='100'&&main?'Jogo salvo • janela de 100 concursos. Confira se a base está atualizada.':'Prévia de '+n+' concursos. Volte aos últimos 100 para ver o jogo principal.'
+}
+$('windowSize').onchange=show
+$('run').onclick=()=>{
+ busy=true;$('run').disabled=$('windowSize').disabled=true;$('state').textContent='Recontando as frequências…'
+ setTimeout(()=>{busy=false;show();$('run').disabled=$('windowSize').disabled=false},reduced?0:950)
+}
+function saveStyle(){
+ try{localStorage.setItem('nex.rain.style',JSON.stringify([$('speed').value,$('intensity').value,pause]))}catch{}
+}
+try{
+ const style=JSON.parse(localStorage.getItem('nex.rain.style'))
+ if(style){$('speed').value=style[0];$('intensity').value=style[1];pause=reduced||style[2]}
+}catch{}
+for(const id of ['pause','speed','intensity','reset'])$(id).addEventListener(id==='speed'||id==='intensity'?'input':'click',saveStyle)
+resize();settings();animate()
+
 try{
  const stored=JSON.parse(localStorage.getItem(key)||'null')
  if(stored){rows=merge([],stored.rows);games=stored.games}
