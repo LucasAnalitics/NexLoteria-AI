@@ -17,7 +17,7 @@ $html=$html.Replace("const stored=JSON.parse(localStorage.getItem(key)||'null')"
  const saved=await window.__TAURI__.core.invoke('read_state')
  const stored=JSON.parse(saved||localStorage.getItem(key)||'null')
 '@)
-$html=$html.Replace("catch{\$('msg').textContent='Não foi possível recuperar os dados locais.'}", "catch{\$('msg').textContent='Falha ao abrir a base. Não houve substituição automática.';throw Error('Base indisponível')}")
+$html=$html.Replace("catch{`$('msg').textContent='Não foi possível recuperar os dados locais.'}", "catch{`$('msg').textContent='Falha ao abrir a base. Não houve substituição automática.';throw Error('Base indisponível')}")
 SaveText 'ui/index.html' $html
 SaveText 'Cargo.toml' @'
 [package]
