@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:860px;background:#101026;color:#f4f4ff;font:16px/1.55 system-ui;padding:5vw 16px}section{background:#1d1e39;padding:22px;border-radius:20px;margin:15px 0;border:1px solid #393958}h1,h2,p{margin:6px 0 12px}h1{font-size:36px}h2{font-size:21px}b,small{color:#76e4ce}small{letter-spacing:2px}p{color:#c3c5de}button,label{display:inline-block;font:600 15px system-ui;background:#76e4ce;color:#101026;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;margin:4px 4px 4px 0}label,#save{background:#d0c4ff}i{display:inline-block;font:600 16px/36px system-ui;text-align:center;width:36px;border-radius:50%;background:#45397a;margin:3px}i.hit{background:#76e4ce;color:#111}article{border-top:1px solid #464765;padding:12px 0}#msg{color:#ffd594;overflow-wrap:anywhere}summary{cursor:pointer}input{max-width:100%}
 </style>
-<small>NEXORA  /  NEXLOTERIA.AI</small><h1>Lotofácil</h1>
+<small>NEXORA  /  NEXLOTERIA.AI  •  XLSX 1.2</small><h1>Lotofácil</h1>
 <section><small>01 • BASE LOCAL</small><h2 id=status></h2>
 <p>Importe o histórico completo ou os concursos seguintes, sem pular números. O jogo para o próximo concurso será gerado automaticamente. Use a primeira aba com Concurso, Data do Sorteio e Bola1 até Bola15. Também aceita CSV canônico.</p>
 <label>Importar CSV ou XLSX<input hidden type=file id=file accept=".csv,.xlsx"></label>
@@ -47,7 +47,8 @@ async function excel(buffer){
     if((size+=value.length)>32000000){await reader.cancel();throw Error('Planilha muito grande')}
     body+=decoder.decode(value,{stream:true})
    }
-   xml[name]=body+decoder.decode()
+   // Algumas exportações da Caixa usam x:row e x:c.
+   xml[name]=(body+decoder.decode()).replace(/<(\/?)[\w.-]+:/g,'<$1')
   }
   p+=46+u16(p+28)+u16(p+30)+u16(p+32)
  }
@@ -55,12 +56,16 @@ async function excel(buffer){
  const strings=Array.from((xml['xl/sharedStrings.xml']||'').matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g),m=>plain(m[1]))
  const rows=[]
  for(const row of (xml['xl/worksheets/sheet1.xml']||'').matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)){
+  let cursor=0
   const cells=Array(17).fill('')
   for(const c of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
-   const col=c[1].match(/\br="([A-Q])\d+"/)?.[1]
-   if(!col||!c[2])continue
+   // Sem endereço explícito, a célula segue a anterior.
+   const ref=c[1].match(/\br="([A-Z]+)\d+"/)?.[1]
+   if(ref)cursor=[...ref].reduce((n,ch)=>26*n+ch.charCodeAt(0)-64,0)-1
+   const col=cursor++
+   if(col>=17||!c[2])continue
    const value=plain(c[2])
-   cells[col.charCodeAt(0)-65]=/\bt="s"/.test(c[1])?strings[Number(value)]:value
+   cells[col]=/\bt="s"/.test(c[1])?strings[Number(value)]:value
   }
   rows.push(cells)
  }
