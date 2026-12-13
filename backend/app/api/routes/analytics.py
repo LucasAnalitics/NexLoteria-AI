@@ -249,3 +249,71 @@ def official_check(
             "latest_local": latest_local,
             "behind_local": contest is None and latest_local is not None and reference.contest < latest_local,
             "officially_verified": provider == "caixa" and report["matched"] == 1}
+
+
+def _lotofacil_trial(rows: list[LotteryDraw]) -> dict:
+    from collections import Counter
+    from random import Random
+
+    if len(rows) < 100:
+        raise ValueError("Importe pelo menos 100 concursos consecutivos da Lotofácil.")
+    for i, row in enumerate(rows):
+        ns = row.numbers
+        if (
+            row.contest < 1 or len(ns) != 15
+            or any(type(n) is not int or not 1 <= n <= 25 for n in ns)
+            or len(set(ns)) != 15
+            or (i and (row.contest != rows[i-1].contest + 1
+                       or row.drawn_on < rows[i-1].drawn_on))
+        ):
+            raise ValueError("Verifique lacunas, datas e dezenas no histórico.")
+
+    def portfolio(stop: int, weighted: bool) -> list[list[int]]:
+        # Reproducible by target contest, including after the next import.
+        rng = Random(f"lf-v1-{rows[stop-1].contest + 1}-{weighted}")
+        counts = Counter(n for r in rows[stop-50:stop] for n in r.numbers)
+        games: list[list[int]] = []
+        for _ in range(100):
+            # Exponential race samples without replacement. Add 12 hits
+            # (20 uniform draws at 15/25) to smooth recent frequencies.
+            def priority(n: int) -> float:
+                return rng.expovariate(counts[n] + 12 if weighted else 1)
+
+            game = sorted(sorted(range(1, 26), key=priority)[:15])
+            if game not in games:
+                games.append(game)
+            if len(games) == 4:
+                return games
+        raise ValueError("Falha ao formar quatro jogos distintos.")
+
+    def score(weighted: bool) -> list[int]:
+        hits = Counter(
+            len(set(game).intersection(rows[i].numbers))
+            for i in range(len(rows)-50, len(rows))
+            for game in portfolio(i, weighted)
+        )
+        return [hits[k] for k in range(11, 16)]
+
+    return {
+        "last": rows[-1].contest,
+        "games": portfolio(len(rows), True),
+        "frequency": score(True),
+        "uniform": score(False),
+    }
+
+
+@router.get("/research/lotofacil/trial")
+def lotofacil_trial(session: SessionDep, current_user: CurrentUser, response: Response) -> dict:
+    if not (settings.NEX_BETA_RESEARCH_ENABLED and settings.NEX_BETA_GENERATOR_ENABLED):
+        raise HTTPException(status_code=503, detail="Pesquisa ou gerador indisponível")
+    response.headers["Cache-Control"] = "no-store"
+    query = (
+        select(LotteryDraw)
+        .where(LotteryDraw.modality == "lotofacil")
+        .order_by(col(LotteryDraw.contest).desc())
+        .limit(100)
+    )
+    try:
+        return _lotofacil_trial(list(reversed(session.exec(query).all())))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
