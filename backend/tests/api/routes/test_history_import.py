@@ -146,3 +146,49 @@ def test_xlsx_conversion_read_only(client, superuser_token_headers, db):
     assert db.get(LotteryDraw, ("lotofacil", 1)) is None
     assert client.post(XLSX_URL, params=XLSX_QUERY, content=b"invalid", headers=headers).status_code == 422
     assert client.post(XLSX_URL, params=XLSX_QUERY, content=b"x" * 5_000_001, headers=headers).status_code == 413
+
+
+def test_manual_lotofacil_trial(client, superuser_token_headers, normal_user_token_headers, db, monkeypatch):
+    from datetime import date, timedelta
+
+    from sqlmodel import delete, select
+
+    from app.models import LotteryDraw
+
+    endpoint = f"{settings.API_V1_STR}/analytics/research/lotofacil/trial"
+    monkeypatch.setattr(settings, "NEX_BETA_RESEARCH_ENABLED", True)
+    monkeypatch.setattr(settings, "NEX_BETA_GENERATOR_ENABLED", True)
+    assert client.get(endpoint).status_code in (401, 403)
+    assert db.exec(select(LotteryDraw).where(LotteryDraw.modality == "lotofacil")).first() is None
+    assert client.get(endpoint, headers=normal_user_token_headers).status_code == 422
+    start = date(2004, 1, 1)
+    lines = ["modalidade,concurso,data,dezenas"]
+    for i in range(1, 102):
+        numbers = " ".join(str((j+i) % 25 + 1) for j in range(15))
+        lines.append(f"lotofacil,{i},{start + timedelta(days=i)},{numbers}")
+    try:
+        for count in (100, 101):
+            payload = {**PAYLOAD, "csv": "\n".join(lines[:count+1]), "apply": True}
+            result = client.post(URL, headers=superuser_token_headers, json=payload)
+            assert result.status_code == 200, result.text
+            assert result.json()["inserted"] == (100 if count == 100 else 1)
+            response = client.get(endpoint, headers=normal_user_token_headers)
+            assert response.status_code == 200, response.text
+            data = response.json()
+            assert data == client.get(endpoint, headers=normal_user_token_headers).json()
+            assert data["last"] == count and len(data["draws"]) == 100
+            assert str(count-100) not in data["draws"]
+            assert len({tuple(g) for g in data["games"]}) == 4
+            for game in data["games"]:
+                assert len(game) == len(set(game)) == 15 and 1 <= min(game) <= max(game) <= 25
+            for method in ("frequency", "uniform"):
+                assert len(data[method]) == 5 and 0 <= sum(data[method]) <= 200
+        monkeypatch.setattr(settings, "NEX_BETA_RESEARCH_ENABLED", False)
+        assert client.get(endpoint, headers=normal_user_token_headers).status_code == 503
+    finally:
+        db.exec(delete(LotteryDraw).where(
+            LotteryDraw.modality == "lotofacil",
+            LotteryDraw.source_url == PAYLOAD["source_url"],
+            LotteryDraw.contest <= 101,
+        ))
+        db.commit()
