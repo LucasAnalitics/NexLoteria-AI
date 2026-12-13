@@ -283,6 +283,7 @@ function Dashboard() {
         </button> : <p className="text-sm text-muted-foreground">Pesquisa não liberada neste ambiente.</p>}
       </article>
       {release?.research_enabled && researchOpen && <Suspense fallback={<p className="text-sm text-muted-foreground">Carregando pesquisa...</p>}>
+        {modality === "lotofacil" && release.generator_enabled && <LotofacilTrial />}
         <Laboratory key={modality} modality={modality} />
         <MonteCarlo modality={modality} />
         {modality === "lotofacil" && <HybridResearch />}
@@ -294,4 +295,58 @@ function Dashboard() {
       </aside>
     </section>
   )
+}
+
+
+type Trial = { last: number; games: number[][]; frequency: number[]; uniform: number[] }
+
+function LotofacilTrial() {
+  const [report, setReport] = useState<Trial | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState("")
+  async function run() {
+    setBusy(true)
+    setReport(null)
+    setError("")
+    try {
+      const token = localStorage.getItem("access_token")
+      if (!token) throw new Error("Entre novamente para continuar.")
+      const res = await fetch(`${import.meta.env.VITE_API_URL ?? ""}/api/v1/analytics/research/lotofacil/trial`, {
+        headers: { Authorization: `Bearer ${token}` }, cache: "no-store",
+      })
+      if (!res.ok) {
+        if (res.status === 422) throw new Error((await res.json()).detail)
+        throw new Error("Confira a sessão e a disponibilidade do laboratório.")
+      }
+      setReport(await res.json())
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Falha na análise.")
+    } finally {
+      setBusy(false)
+    }
+  }
+  return <article className="space-y-4 rounded-2xl border bg-card p-5 text-sm">
+    <h3 className="text-lg font-semibold">Lotofácil · teste de frequência</h3>
+    <p>O teste usa os últimos 100 concursos importados. Para cada sorteio, o peso de cada dezena é o número de aparições nos 50 anteriores mais 12. A mesma base gera os mesmos quatro jogos.</p>
+    <button type="button" disabled={busy} onClick={run} className="rounded-lg bg-emerald-700 px-4 py-2 font-medium text-white disabled:opacity-50">
+      {busy ? "Analisando…" : "Analisar e gerar jogos"}
+    </button>
+    {error && <p role="alert">{error}</p>}
+    {report && <div aria-live="polite" className="space-y-3">
+      <h4 className="font-semibold">Simulação para o concurso {report.last + 1}</h4>
+      <p>Último resultado importado · {report.last}. Confira se a base está atualizada.</p>
+      {report.games.map(game => <p key={game.join("-")} className="rounded-lg bg-muted p-3 font-mono leading-7">
+        {game.map(n => String(n).padStart(2, "0")).join(" ")}
+      </p>)}
+      <table className="w-full text-center tabular-nums">
+        <caption className="py-2 text-left">Jogos por faixa de acertos · concursos {report.last - 49} a {report.last} · 200 jogos por método</caption>
+        <thead><tr><th>Método</th>{[11,12,13,14,15].map(n => <th key={n}>{n}</th>)}</tr></thead>
+        <tbody>{(["frequency", "uniform"] as const).map(method => <tr className="border-t" key={method}>
+          <th>{method === "frequency" ? "Frequência" : "Aleatório"}</th>
+          {[11,12,13,14,15].map(n => <td key={n}>{report[method][n-11]}</td>)}
+        </tr>)}</tbody>
+      </table>
+      <p>Comparação retrospectiva com uma amostra aleatória. Diferenças observadas não comprovam vantagem futura. Nenhuma aposta foi registrada.</p>
+    </div>}
+  </article>
 }
