@@ -147,7 +147,7 @@ async def convert_history_xlsx(
 
 
 class HistoryImportPayload(BaseModel):
-    csv: str = Field(min_length=1, max_length=250_000)
+    csv: str = Field(min_length=1, max_length=1_000_000)
     source_url: str = Field(max_length=2048)
     apply: bool = False
 
@@ -185,7 +185,7 @@ def descriptive(
 
 
 class HistoryAuditPayload(BaseModel):
-    csv: str = Field(min_length=1, max_length=250_000)
+    csv: str = Field(min_length=1, max_length=1_000_000)
     source_url: str = Field(max_length=2048)
 
 
@@ -314,6 +314,10 @@ def lotofacil_trial(session: SessionDep, current_user: CurrentUser, response: Re
         .limit(100)
     )
     try:
-        return _lotofacil_trial(list(reversed(session.exec(query).all())))
+        rows = list(reversed(session.exec(query).all()))
+        report = _lotofacil_trial(rows)
+        report["owner"] = str(current_user.id)
+        report["draws"] = {str(r.contest): r.numbers for r in rows}
+        return report
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
