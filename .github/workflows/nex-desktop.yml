@@ -1,0 +1,24 @@
+name: Desktop Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'frontend/public/NexLoteria-Lotofacil.html', '.github/workflows/nex-desktop.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar aplicativo
+        if: hashFiles('desktop/build.ps1') != ''
+        shell: pwsh
+        run: ./desktop/build.ps1
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('desktop/build.ps1') != ''
+        with:
+          name: NexLoteria-Windows-x64
+          path: desktop/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
