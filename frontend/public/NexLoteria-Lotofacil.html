@@ -4,7 +4,7 @@
 </style>
 <small>NEXORA  /  NEXLOTERIA.AI</small><h1>Lotofácil</h1>
 <section><small>01 • BASE LOCAL</small><h2 id=status></h2>
-<p>Importe o histórico completo ou os concursos seguintes. Use a primeira aba com Concurso, Data do Sorteio e Bola1 até Bola15. Também aceita CSV canônico.</p>
+<p>Importe o histórico completo ou os concursos seguintes, sem pular números. O jogo para o próximo concurso será gerado automaticamente. Use a primeira aba com Concurso, Data do Sorteio e Bola1 até Bola15. Também aceita CSV canônico.</p>
 <label>Importar CSV ou XLSX<input hidden type=file id=file accept=".csv,.xlsx"></label>
 <button id=save>Exportar histórico CSV</button><div role=status id=msg></div></section>
 <section><small>02 • LABORATÓRIO</small><h2>Frequência nos últimos 100 sorteios</h2>
@@ -94,13 +94,13 @@ function merge(base,rows){
   index.set(n,row)
  }
  const out=[...index.values()].sort((a,b)=>a[0]-b[0])
- out.forEach(([n,d],i)=>{if(n!==i+1||(i&&d<out[i-1][1]))throw Error('Confira a sequência e data do concurso '+(i+1))})
+ out.forEach(([n,d],i)=>{if(n!==i+1||(i&&d<out[i-1][1]))throw Error(n!==i+1?'Falta o concurso '+(i+1)+'. Importe a planilha completa, sem pular concursos.':'Confira a data do concurso '+n)})
  return out
 }
 let rows=[],games=[]
-function model(end){
+function model(end,base=rows){
  const counts=Array(26).fill(0)
- for(const row of rows.slice(end-100,end))for(const n of row.slice(2))counts[n]++
+ for(const row of base.slice(end-100,end))for(const n of row.slice(2))counts[n]++
  const numbers=Array.from({length:25},(_,i)=>i+1).sort((a,b)=>counts[b]-counts[a]||a-b).slice(0,15).sort((a,b)=>a-b)
  return {numbers,counts}
 }
@@ -111,6 +111,7 @@ function render(){
  const same=rows.filter((r,i)=>i&&r[1]===rows[i-1][1]);
  $('status').textContent=size?size+' concursos • até '+last[1].split('-').reverse().join('/'):'Importe a base desde o concurso 1'
  if(same.length)$('status').textContent+=' • Confira datas iguais nos concursos '+same.map(r=>(r[0]-1)+' e '+r[0]).join(', ')
+ $('generate').textContent=games.some(g=>g.id===target)?'Jogo registrado • '+target:'Gerar e registrar jogo'
  $('target').textContent='Concurso '+target+' • seguinte ao histórico'
  $('generate').disabled=size<100||games.some(g=>g.id===target)
  $('stats').textContent='São necessários 100 resultados para gerar e 101 para testar.'
@@ -141,7 +142,7 @@ function render(){
 }
 function commit(next,list){
  try{localStorage.setItem(key,JSON.stringify({rows:next,games:list}))}
- catch{$('msg').textContent='Sem armazenamento local. Exporte antes de fechar.'}
+ catch{$('msg').textContent+=' Sem armazenamento local. Exporte antes de fechar.'}
  rows=next;games=list;render()
 }
 $('file').onchange=async e=>{
@@ -151,13 +152,28 @@ $('file').onchange=async e=>{
   if(f.size>16000000)throw Error('Arquivo maior que 16 MB')
   const incoming=/\.xlsx$/i.test(f.name)?await excel(await f.arrayBuffer()):csv(await f.text())
   const next=merge(rows,incoming)
-  $('msg').textContent=(next.length-rows.length)+' concursos adicionados.'
-  commit(next,games)
- }catch(err){$('msg').textContent=err.message}
+  const added=next.length-rows.length
+  const notice=added?added+' novo(s) resultado(s). ':'Nenhum concurso novo. '
+  if(!added && Number(incoming.reduce((max,r)=>Math.max(max,Number(r[0])),0))<rows.length){
+   $('msg').textContent='Arquivo anterior à base atual. Último concurso salvo • '+rows.length
+   return
+  }
+  register(next,notice)
+ }catch(err){$('msg').textContent='Importação não concluída. '+err.message}
 }
-$('generate').onclick=()=>{
- if(rows.length>=100&&!games.some(g=>g.id===rows.length+1))commit(rows,[{id:rows.length+1,a:model(rows.length).numbers},...games])
+function register(next,notice=''){
+ const id=next.length+1
+ if(next.length<100){
+  $('msg').textContent=notice+'Importe pelo menos 100 concursos para gerar.'
+  return commit(next,games)
+ }
+ const prior=games.find(g=>g.id===id)
+ const game=prior||{id,a:model(next.length,next).numbers}
+ const same=games.some(g=>g.id===id-1&&String(g.a)===String(game.a))
+ $('msg').textContent=notice+(prior?'Jogo já registrado':'Jogo gerado')+' para o concurso '+id+' • '+game.a.map(fmt).join(' ')+(same?' • A frequência manteve as mesmas dezenas do jogo anterior.':'')
+ commit(next,prior?games:[game,...games])
 }
+$('generate').onclick=()=>register(rows)
 function download(name,lines){
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}))
