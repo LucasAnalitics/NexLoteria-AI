@@ -47,3 +47,28 @@ A razão de evidência acumulada (log) permaneceu -5,664039685406568. Pesos ativ
 Regressão: todos os campos do resultado anterior permaneceram idênticos, salvo a adição de `validation`. Nove testes locais passaram, incluindo enumeração exata em universo pequeno, normalização, invariância a deslocamento comum dos log-pesos, janelas fixas, bloqueio de vazamento temporal, validação de escores e preservação das combinações via hash da fixture.
 
 A mudança não promove a distribuição auxiliar a modelo de geração e não modifica registros já feitos. A avaliação prospectiva com protocolo congelado antes de novos concursos permanece necessária.
+
+## Protocolo prospectivo LFV2 0.3 — 50 concursos inéditos
+
+`experiments/lfv2_prospective.mjs` implementa uma sequência de 50 concursos consecutivos a partir do último resultado manual importado. Usa o mesmo motor congelado, com atualização sequencial dos pesos conforme as regras existentes (sem calibrar novamente as regras), e uma rota `forecastNext` de diagnóstico que não gera combinações. O hash da fonte do motor, o hash do protocolo e a versão do Node ficam fixos no estudo. Não altera a série anterior da edição Windows nem a converte retroativamente.
+
+A ordem é obrigatória: comprometer o próximo concurso com o histórico anterior, preservar o hash e **somente depois** importar um novo resultado, conferir e preparar o próximo. O estudo rejeita lacunas, duplicidade, mudanças no histórico, código divergente, alterações nos escores ou na configuração. O relatório verifica hashes e pode reproduzir os compromissos com o motor congelado. Um hash isolado **não prova anterioridade**: é preciso preservar o compromisso em registro externo confiável antes do sorteio; a ferramenta não verifica tal testemunho nem autentica a fonte dos resultados. Datas oficiais são interpretadas no fuso America/Sao_Paulo.
+
+O critério primário fixo é log da razão de evidência conjunta >= ln(20), exclusivamente no encerramento da janela, no modelo condicional auxiliar. Os escores Brier e log loss marginais são métricas secundárias. A comparação é com o modelo uniforme; contagens de simulações e valores financeiros não são avaliados neste protocolo. Mesmo que os critérios sejam atingidos, o resultado somente sinaliza revisão, nunca habilita automaticamente novos pesos ou garante previsão. O teste de 50 concursos sintéticos é de funcionamento, não eficácia.
+
+### Uso local (Node 24)
+
+O histórico pode ser o backup completo JSON da edição Windows (campo `rows`), um vetor JSON de linhas canônicas ou CSV com cabeçalho `modalidade,concurso,data,dezenas`, modalidade lotofacil, datas ISO e dezenas separadas por espaço. Use uma cópia de histórico **atualizada com todos os últimos resultados oficiais** antes de começar; não use uma base antiga para apresentar resultados já conhecidos como inéditos.
+
+    node experiments/lfv2_prospective_cli.mjs start historico.json estudo.json
+    node experiments/lfv2_prospective_cli.mjs report estudo.json
+
+O primeiro comando cria o estudo e registra o compromisso para o próximo concurso; não sobrescreve um estudo existente. Depois de cada sorteio, adicione precisamente seu resultado oficial ao histórico manual:
+
+    node experiments/lfv2_prospective_cli.mjs resolve historico.json estudo.json
+    node experiments/lfv2_prospective_cli.mjs prepare historico.json estudo.json
+    node experiments/lfv2_prospective_cli.mjs audit historico.json estudo.json
+
+Repita somente enquanto houver concursos restantes. No último, use `resolve` e `report`, sem `prepare`. Não use duas instâncias; a CLI usa arquivo de bloqueio e escrita local atômica. Preserve cópias e os hashes originais.
+
+Testes: `node --test experiments/test_lfv2_motor.mjs experiments/test_lfv2_prospective.mjs`. A suíte cobre 50 concursos sintéticos com reprodução de todos os compromissos, limite da janela, adulterações, histórico alterado, CLI e impossibilidade de sobrescrever estudos. A regressão local sobre a base interna de 3852 concursos preservou exatamente as combinações e os relatórios anteriores. A série real **não foi criada** porque a base interna termina no concurso 3852; é necessário alimentar os resultados oficiais mais recentes. O módulo é executável em Node; a integração à edição instalada e a testemunha temporal externa permanecem pendentes.

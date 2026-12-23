@@ -99,7 +99,7 @@ function diagnostics(sets){
  tests.forEach((t,i)=>{max=Math.max(max,Math.min(1,t.p*(tests.length-i)));t.adjusted=max})
  return {entropy,tests,flags:tests.filter(t=>t.adjusted<=.05).length}
 }
-async function evaluate(base,windowSize=500){
+async function evaluate(base,windowSize=500,forecastOnly=false){
  validateHistory(base)
  if(!Number.isInteger(windowSize)||windowSize<0)throw Error("Janela inválida.")
  const sets=base.map(row=>new Set(row.slice(2)))
@@ -117,6 +117,8 @@ async function evaluate(base,windowSize=500){
    }
    const p=prob((lo+hi)/2)
    const active=eligible(tape,total,logE)
+   // Prospective research needs frozen marginal probabilities, not simulated games.
+   if(i===base.length&&forecastOnly)return {approximate:p,conditional:conditionalMarginals(z,15),logWeights:z,active}
    let batch
    if(i>=base.length-windowSize){
     batch=[sample(p,i+1,10),sample(p,i+1,14),sample(nums.map(()=>.6),i+1,10),await portfolio(base,i,true,8),await portfolio(base,i,false,8)]
@@ -128,7 +130,7 @@ async function evaluate(base,windowSize=500){
    tape.push({id:i+1,active,raw,used:active?raw:.24,logBefore:logE})
    const logEvidence=evidence(z,actual)
    const outcomes=nums.map(n=>Number(sets[i].has(n)))
-   validationRows.push({id:i+1,active,logEvidence,approx:marginalScores(p,outcomes),
+   if(!forecastOnly)validationRows.push({id:i+1,active,logEvidence,approx:marginalScores(p,outcomes),
     conditional:marginalScores(conditionalMarginals(z,15),outcomes)})
    total+=raw;logE+=logEvidence
    if(batch)records.push({id:i+1,brier:err.reduce((s,v)=>s+v*v,0)/25,hits:batch.map(g=>g.map(a=>overlap(a,actual))),batch})
@@ -285,7 +287,8 @@ function walkForwardReport(rows){
  }
 }
 
-return {evaluate,stats,names,overlap,coverageAudit,auditGroup,conditionalMarginals,marginalScores,walkForwardReport}
+const forecastNext=base=>evaluate(base,0,true)
+return {evaluate,stats,names,overlap,coverageAudit,auditGroup,conditionalMarginals,marginalScores,walkForwardReport,forecastNext,validateHistory,jointEvidence:evidence}
 })()
 
 export {LFV2};

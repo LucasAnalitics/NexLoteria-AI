@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test LFV2 offline engine and chronological validation
-        run: node --test experiments/test_lfv2_motor.mjs
+        run: node --test experiments/test_lfv2_motor.mjs experiments/test_lfv2_prospective.mjs
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
