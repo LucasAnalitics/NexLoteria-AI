@@ -1,0 +1,22 @@
+{
+  "protocol": "lfv2-0.3-prospective-50-v1",
+  "study": {
+    "first": 3862,
+    "last": 3911,
+    "window": 50
+  },
+  "contest": 3862,
+  "anchor_contest": 3861,
+  "anchor_date": "2026-12-22",
+  "recorded_at_local_clock_utc": "2026-12-23T06:46:19.606Z",
+  "genesis_sha256": "0ea114e5cc40fc2aa111d02882d0c9d50e1fb8c45c64aa20e090d4c12879bb34",
+  "commitment_sha256": "2b389ba43579ffad43f9ca2a7c3d9651b0c7a85d8b461dd15acf843fab645f85",
+  "canonical_history_sha256": "c8d82f00e977f0272ba9645c2ffd94dd56eca57f81647a5ab9a1e24a96d06a5a",
+  "input_xlsx_sha256": "804dc39f4f094f6a9228ef90714b8a398fb2b72eb2f6dc3e9041b50d176d0e77",
+  "engine_sha256": "b3fcbb198a19abb40d743409f35b989a079d6c95963ae34b14b664322a45560d",
+  "protocol_sha256": "e97a26e3a0c7e4fca3c1a7076c34b705ccd75832c4604cd4c2a4d8d698a70202",
+  "frozen_code_commit": "05af60c98e9e20b3a4530052353da0686f58df37",
+  "node_version": "v24.24.0",
+  "input_source_status": "user_supplied_official_format_not_independently_authenticated",
+  "note": "Publicação de hashes para comprovar a existência do compromisso antes do sorteio, mediante o registro externo do GitHub. O conteúdo das probabilidades e o arquivo completo permanecem privados. Não envia apostas, não promove modelos nem demonstra poder preditivo."
+}
