@@ -104,7 +104,7 @@ async function evaluate(base,windowSize=500){
  if(!Number.isInteger(windowSize)||windowSize<0)throw Error("Janela inválida.")
  const sets=base.map(row=>new Set(row.slice(2)))
  const w=[0,0,0,0],sizes=[1,5,20,50],freq=sizes.map(()=>Array(26).fill(0))
- const records=[],tape=[];let total=0,logE=0
+ const records=[],tape=[],validationRows=[];let total=0,logE=0
  for(let i=0;i<=base.length;i++){
   if(i>=50){
    const x=nums.map(n=>sizes.map((s,k)=>freq[k][n]/s-.6))
@@ -121,12 +121,16 @@ async function evaluate(base,windowSize=500){
    if(i>=base.length-windowSize){
     batch=[sample(p,i+1,10),sample(p,i+1,14),sample(nums.map(()=>.6),i+1,10),await portfolio(base,i,true,8),await portfolio(base,i,false,8)]
     batch.push(batch[active?0:2])
-    if(i===base.length)return {records,next:batch,weights:w,probs:p,tape,logE,active,diag:diagnostics(sets),coverage:coverageAudit(records)}
+    if(i===base.length)return {records,next:batch,weights:w,probs:p,tape,logE,active,diag:diagnostics(sets),coverage:coverageAudit(records),validation:walkForwardReport(validationRows)}
    }
    const actual=base[i].slice(2),err=p.map((v,j)=>Number(sets[i].has(j+1))-v)
    const raw=err.reduce((s,v)=>s+v*v,0)/25
    tape.push({id:i+1,active,raw,used:active?raw:.24,logBefore:logE})
-   total+=raw;logE+=evidence(z,actual)
+   const logEvidence=evidence(z,actual)
+   const outcomes=nums.map(n=>Number(sets[i].has(n)))
+   validationRows.push({id:i+1,active,logEvidence,approx:marginalScores(p,outcomes),
+    conditional:marginalScores(conditionalMarginals(z,15),outcomes)})
+   total+=raw;logE+=logEvidence
    if(batch)records.push({id:i+1,brier:err.reduce((s,v)=>s+v*v,0)/25,hits:batch.map(g=>g.map(a=>overlap(a,actual))),batch})
    // Cross-entropy gradient with intercept calibrated to a total of 15.
    w.forEach((v,j)=>w[j]=.999*v+.08*err.reduce((s,e,k)=>s+e*x[k][j],0)/25)
@@ -197,7 +201,91 @@ function validateHistory(base){
  }
 }
 
-return {evaluate,stats,names,overlap,coverageAudit,auditGroup}
+// Log-space elementary symmetric polynomials for a fixed-size subset law.
+// This is the exact marginal law corresponding to the existing auxiliary
+// evidence model exp(sum(z_i)), not the current game's sampling distribution.
+function conditionalMarginals(logWeights,k){
+ if(!Array.isArray(logWeights)||!Number.isInteger(k)||k<1||k>logWeights.length||logWeights.some(v=>!Number.isFinite(v)))
+  throw Error('Parâmetros inválidos da distribuição condicional.')
+ const n=logWeights.length
+ if(k===n)return Array(n).fill(1)
+ const max=Math.max(...logWeights), z=logWeights.map(v=>v-max)
+ const add=(a,b)=>{
+  if(a===-Infinity)return b
+  if(b===-Infinity)return a
+  const m=Math.max(a,b)
+  return m+Math.log1p(Math.exp(Math.min(a,b)-m))
+ }
+ const start=()=>[0,...Array(k).fill(-Infinity)]
+ const extend=(previous,w)=>{
+  const out=previous.slice()
+  for(let j=1;j<=k;j++)out[j]=add(previous[j],previous[j-1]+w)
+  return out
+ }
+ const prefix=[start()],suffix=Array(n+1)
+ for(let i=0;i<n;i++)prefix.push(extend(prefix[i],z[i]))
+ suffix[n]=start()
+ for(let i=n-1;i>=0;i--)suffix[i]=extend(suffix[i+1],z[i])
+ const normalizer=prefix[n][k]
+ if(!Number.isFinite(normalizer))throw Error('Normalizador condicional inválido.')
+ return z.map((w,i)=>{
+  let rest=-Infinity
+  for(let j=0;j<k;j++)rest=add(rest,prefix[i][j]+suffix[i+1][k-1-j])
+  return Math.max(0,Math.min(1,Math.exp(w+rest-normalizer)))
+ })
+}
+function marginalScores(probabilities,actual){
+ if(probabilities.length!==actual.length||!actual.length||actual.some(y=>y!==0&&y!==1)||probabilities.some(p=>!(p>0&&p<1)))
+  throw Error('Probabilidades inválidas na avaliação marginal.')
+ let squared=0,loss=0
+ for(let i=0;i<actual.length;i++){
+  const p=probabilities[i], y=actual[i]
+  squared+=(p-y)**2
+  loss-=y?Math.log(p):Math.log1p(-p)
+ }
+ return {brier:squared/actual.length,logLoss:loss/actual.length}
+}
+const UNIFORM_BRIER=.24
+const UNIFORM_LOSS=-(.6*Math.log(.6)+.4*Math.log(.4))
+const VALIDATION_BLOCK_SIZE=100
+function walkForwardReport(rows){
+ if(!Array.isArray(rows))throw Error('Amostra cronológica inválida.')
+ for(let i=0;i<rows.length;i++){
+  const r=rows[i]
+  if(!r||r.id!==51+i||typeof r.active!=='boolean'||!Number.isFinite(r.logEvidence)||[r.approx,r.conditional].some(m=>!m||!Number.isFinite(m.brier)||m.brier<0||m.brier>1||!Number.isFinite(m.logLoss)||m.logLoss<0))
+   throw Error('Registro cronológico inválido na avaliação.')
+ }
+ const summarize=(block)=>{
+  const n=block.length
+  const summarizeModel=name=>{
+   const brier=block.reduce((s,r)=>s+r[name].brier,0)/n
+   const logLoss=block.reduce((s,r)=>s+r[name].logLoss,0)/n
+   return {brier,logLoss,brierDelta:brier-UNIFORM_BRIER,logLossDelta:logLoss-UNIFORM_LOSS}
+  }
+  return {
+   first:block[0].id,last:block[n-1].id,draws:n,complete:n===VALIDATION_BLOCK_SIZE,
+   approximate:summarizeModel('approx'),conditional:summarizeModel('conditional'),
+   logEvidence:block.reduce((s,r)=>s+r.logEvidence,0),
+   selectorActiveDraws:block.filter(r=>r.active).length
+  }
+ }
+ const windows=[]
+ for(let i=0;i<rows.length;i+=VALIDATION_BLOCK_SIZE)windows.push(summarize(rows.slice(i,i+VALIDATION_BLOCK_SIZE)))
+ const completed=windows.filter(w=>w.complete)
+ const wins=model=>completed.filter(w=>w[model].brierDelta<-1e-12&&w[model].logLossDelta<-1e-12).length
+ const total=rows.length?summarize(rows):null
+ if(total)delete total.complete
+ return {
+  protocol:'lfv2-prequential-diagnostics-100',warmup:50,blockSize:VALIDATION_BLOCK_SIZE,
+  uniform:{brier:UNIFORM_BRIER,logLoss:UNIFORM_LOSS},
+  total,windows,completeWindows:completed.length,
+  windowsBetterThanUniformOnBothScores:{approximate:wins('approximate'),conditional:wins('conditional')},
+  status:'diagnostico_retrospectivo_sem_promocao',
+  note:'Blocos consecutivos fixos desde o concurso 51, sem acesso aos resultados futuros e sem ajuste por bloco. As previsões usam treinamento sequencial compartilhado; os blocos não são observações independentes para inferência. A distribuição condicional avalia o modelo auxiliar de evidência, não os jogos. Resultados não certificam capacidade preditiva nem alteram o seletor.'
+ }
+}
+
+return {evaluate,stats,names,overlap,coverageAudit,auditGroup,conditionalMarginals,marginalScores,walkForwardReport}
 })()
 
 export {LFV2};

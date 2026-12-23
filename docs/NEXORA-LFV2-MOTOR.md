@@ -23,3 +23,27 @@ Teste local com a base da edição Windows até 3852, últimos 500 concursos (33
 - Os dados históricos são da edição existente, sem verificação independente de origem neste teste.
 
 O módulo não faz deploy, não modifica o aplicativo já instalado e não envia apostas.
+
+## Validação prequential por blocos fixos — atualização do mesmo LFV2 0.3
+
+Além da cobertura, `evaluate()` retorna `validation`: a comparação das probabilidades marginais já existentes com as marginais calculadas exatamente para a distribuição auxiliar usada na razão de evidência. O cálculo usa polinômios simétricos elementares em logaritmos, com prefixos e sufixos; não enumera todas as combinações.
+
+O motor avalia o resultado de cada concurso somente **depois** de calcular as probabilidades a partir dos anteriores; o aprendizado permanece igual. Os blocos de 100 são consecutivos e disjuntos, ancorados no concurso 51, e não dependem da janela de apresentação dos jogos. Um último bloco incompleto é mostrado separadamente e não conta no indicador de estabilidade. As previsões compartilham treinamento acumulado: os blocos não devem ser interpretados como amostras estatisticamente independentes. Nenhuma alteração no seletor ou nas combinações foi aplicada.
+
+As métricas Brier e log loss são perdas (menor é melhor). A referência uniforme tem erro Brier 0,24 e log loss 0,673011667. O modelo condicional exato representa o modelo auxiliar de evidência, não a distribuição de geração dos jogos.
+
+### Reexecução da base interna (concursos 1–3852)
+
+Aquecimento: 50. Avaliação: 51–3852 (3.802 concursos), 38 blocos completos mais 2 concursos.
+
+| Método | Brier médio | Log loss marginal | Blocos completos melhores em ambas as perdas |
+|---|---:|---:|---:|
+| Uniforme | 0,240000000 | 0,673011667 | Referência |
+| LFV2 existente | 0,240027861 | 0,673069784 | 8 / 38 |
+| Condicional exato | 0,240029754 | 0,673073737 | 8 / 38 |
+
+A razão de evidência acumulada (log) permaneceu -5,664039685406568. Pesos ativos em 0 concursos. A superioridade preditiva não foi demonstrada; os números são descritivos e retrospectivos.
+
+Regressão: todos os campos do resultado anterior permaneceram idênticos, salvo a adição de `validation`. Nove testes locais passaram, incluindo enumeração exata em universo pequeno, normalização, invariância a deslocamento comum dos log-pesos, janelas fixas, bloqueio de vazamento temporal, validação de escores e preservação das combinações via hash da fixture.
+
+A mudança não promove a distribuição auxiliar a modelo de geração e não modifica registros já feitos. A avaliação prospectiva com protocolo congelado antes de novos concursos permanece necessária.

@@ -56,3 +56,60 @@ test('tampered coverage records fail closed',async()=>{
  const legacy=structuredClone(r);legacy[0].batch=legacy[0].batch.map(g=>g.slice(0,4));legacy[0].hits=legacy[0].hits.map(h=>h.slice(0,4))
  assert.equal(LFV2.coverageAudit(legacy).methods[0].simulations,4)
 })
+
+test('conditional marginal probabilities agree with exhaustive enumeration of a small draw space',()=>{
+ const weights=[1,2,3,5,9], k=2
+ let total=0;const included=weights.map(()=>0)
+ for(let i=0;i<weights.length;i++)for(let j=i+1;j<weights.length;j++){
+  const weight=weights[i]*weights[j]
+  total+=weight;included[i]+=weight;included[j]+=weight
+ }
+ const exact=LFV2.conditionalMarginals(weights.map(Math.log),k)
+ exact.forEach((p,i)=>assert.ok(Math.abs(p-included[i]/total)<1e-12))
+ assert.ok(Math.abs(exact.reduce((a,b)=>a+b,0)-2)<1e-12)
+ const shifted=LFV2.conditionalMarginals(weights.map(w=>Math.log(w)+1000),k)
+ shifted.forEach((p,i)=>assert.ok(Math.abs(p-exact[i])<1e-12))
+ const uniform=LFV2.conditionalMarginals(Array(25).fill(0),15)
+ uniform.forEach(p=>assert.ok(Math.abs(p-.6)<1e-12))
+ assert.deepEqual(LFV2.conditionalMarginals([5,3],2),[1,1])
+ assert.throws(()=>LFV2.conditionalMarginals([0,Infinity],1),/inválidos/)
+})
+test('proper scoring rules reproduce uniform reference and reject malformed probabilities',()=>{
+ const p=Array(25).fill(.6),y=Array.from({length:25},(_,i)=>Number(i<15))
+ const scores=LFV2.marginalScores(p,y)
+ assert.ok(Math.abs(scores.brier-.24)<1e-12)
+ assert.ok(Math.abs(scores.logLoss+.6*Math.log(.6)+.4*Math.log(.4))<1e-12)
+ assert.throws(()=>LFV2.marginalScores([1,.5],[1,0]),/inválidas/)
+ assert.throws(()=>LFV2.marginalScores([.5],[2]),/inválidas/)
+})
+test('fixed chronological windows are independent of displayed window size and later results',async()=>{
+ const base=fixture(160),changed=structuredClone(base)
+ changed[159].splice(2,15,...Array.from({length:15},(_,i)=>i+1))
+ const [full,short,altered]=await Promise.all([LFV2.evaluate(base,12),LFV2.evaluate(base,0),LFV2.evaluate(changed,0)])
+ assert.deepEqual(full.validation,short.validation)
+ const v=full.validation
+ assert.equal(v.total.draws,110)
+ assert.equal(v.total.first,51)
+ assert.equal(v.total.last,160)
+ assert.equal(v.completeWindows,1)
+ assert.deepEqual(v.windows.map(w=>[w.first,w.last,w.complete]),[[51,150,true],[151,160,false]])
+ assert.equal(v.total.logEvidence,full.logE)
+ assert.deepEqual(v.windows[0],altered.validation.windows[0])
+ assert.deepEqual(full.validation.status,'diagnostico_retrospectivo_sem_promocao')
+ for(const method of ['approximate','conditional']){
+  assert.ok(v.windowsBetterThanUniformOnBothScores[method]<=v.completeWindows)
+  assert.ok(Math.abs(v.total[method].brierDelta-(v.total[method].brier-v.uniform.brier))<1e-12)
+ }
+ // The selector and all prior recorded combinations must remain identical.
+ const {createHash}=await import('node:crypto')
+ const digest=createHash('sha256').update(JSON.stringify([full.records.map(v=>v.batch),full.next,full.tape.map(v=>v.active)])).digest('hex')
+ assert.equal(digest,'13345813c4cfd27d75f5809d25427bdfe20a9c554671b8dc83c9898e8fd604d3')
+})
+test('walk-forward validation handles empty samples and rejects gaps or malformed scores',()=>{
+ assert.equal(LFV2.walkForwardReport([]).total,null)
+ const score={brier:.24,logLoss:.67}
+ const first={id:51,active:false,logEvidence:0,approx:score,conditional:score}
+ assert.throws(()=>LFV2.walkForwardReport([{...first,id:52}]),/cronológico/)
+ assert.throws(()=>LFV2.walkForwardReport([{...first,conditional:{brier:Infinity,logLoss:0}}]),/cronológico/)
+ assert.equal(LFV2.walkForwardReport([first]).completeWindows,0)
+})
