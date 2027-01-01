@@ -1,7 +1,7 @@
 # Explicit opt-in overlay; no external Redis port.
 services:
   sync-redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
     volumes:
       - nex-sync-redis:/data
